@@ -43,7 +43,7 @@
 input, textarea { caret-color: var(--orange); }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; } /* in-page links land below the fixed nav */
 body {
   margin: 0;
   font-family: var(--body);
@@ -152,38 +152,27 @@ a.text-link:hover { color: var(--orange); }
   color: #111111;
 }
 
-/* Floating nav (site.js): once the page has scrolled past the nav it tucks away, and comes back
-   as a slim bar whenever the visitor scrolls up, so "Book a demo" is always one move away.
-   The .nav box keeps its 80px in the page, so nothing below it jumps. */
-.nav.is-floating .nav__inner {
+/* Fixed nav: the bar stays at the top of the screen on every page. The .nav box keeps its 80px
+   in the page, so content still starts below it. Once the page scrolls (site.js adds .is-scrolled)
+   the bar gets a solid background and a soft shadow so it reads over any section. */
+.nav__inner {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   width: auto;
-  height: 64px;
+  height: 80px;
   padding-inline: max(var(--pad), calc((100% - 1280px) / 2));
+  transition: background-color .25s, box-shadow .25s;
+}
+.nav.is-scrolled .nav__inner {
   background: var(--footer);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .08), 0 10px 30px rgba(0, 0, 0, .18);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .15s;
 }
-.nav--light.is-floating .nav__inner {
+.nav--light .nav__inner { background: #fff; box-shadow: inset 0 -1px 0 var(--line); }
+.nav--light.is-scrolled .nav__inner {
   background: #fff;
-  box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(16, 23, 41, .07);
-}
-.nav.is-floating.is-shown .nav__inner,
-.nav.is-floating:has(:focus-visible) .nav__inner { opacity: 1; pointer-events: auto; transition-duration: .2s; }
-.nav.is-instant .nav__inner { transition: none !important; }
-@media (prefers-reduced-motion: no-preference) {
-  .nav.is-floating .nav__inner {
-    opacity: 1;
-    transform: translateY(calc(-100% - 48px)); /* clear of its own shadow */
-    transition: transform .22s cubic-bezier(.4, 0, 1, 1);
-  }
-  .nav.is-floating.is-shown .nav__inner,
-  .nav.is-floating:has(:focus-visible) .nav__inner { transform: none; transition: transform .4s var(--ease-out); }
+  box-shadow: inset 0 -1px 0 var(--line), 0 10px 30px rgba(16, 23, 41, .07);
 }
 
 /* ---------- Orange CTA band (above the footer on inner pages) ---------- */
@@ -407,7 +396,6 @@ a.text-link:hover { color: var(--orange); }
     border-bottom: 1px solid rgba(255, 255, 255, .1);
   }
   .nav--light .nav__links { background: #fff; border-bottom-color: var(--line); }
-  .nav.is-floating .nav__links { top: 64px; }
   .nav.is-open .nav__links { display: flex; animation: fade-in .2s ease-out; }
   .nav__links a::after { display: none; }
 

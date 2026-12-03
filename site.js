@@ -20,51 +20,16 @@
   });
 })();
 
-// Shared on every page: the nav tucks away while scrolling down and returns as a slim bar
-// when scrolling up (styles in base.css, "Floating nav").
+// Shared on every page: the nav stays fixed at the top; once the page scrolls it gets a solid
+// background (styles in base.css, "Fixed nav").
 (function () {
   const nav = document.querySelector('.nav');
-  const inner = nav && nav.querySelector('.nav__inner');
-  if (!inner) return;
-
-  let floating = false;
-  let shown = false;
-  let lastY = window.scrollY;
+  if (!nav) return;
   let ticking = false;
-
-  // Switching between "in the page" and "floating" must never animate: the bar would
-  // visibly slide at the top of the screen. Only show/hide animates.
-  function setFloating(on) {
-    if (on === floating) return;
-    floating = on;
-    nav.classList.add('is-instant');
-    nav.classList.toggle('is-floating', on);
-    if (!on) setShown(false);
-    void inner.offsetHeight;
-    nav.classList.remove('is-instant');
-  }
-  function setShown(on) {
-    if (on === shown) return;
-    shown = on;
-    nav.classList.toggle('is-shown', on);
-  }
 
   function update() {
     ticking = false;
-    const y = window.scrollY;
-    const dy = y - lastY;
-    if (y > 0 && Math.abs(dy) < 6) return; // ignore tiny jitter; deltas add up until they count
-    lastY = y;
-    const navBottom = nav.offsetTop + nav.offsetHeight;
-
-    if (y <= 0) return setFloating(false);
-    if (y <= navBottom) {
-      // The nav's own place is still on screen: keep a shown bar only while scrolling up.
-      if (!shown || dy > 0) setFloating(false);
-      return;
-    }
-    setFloating(true);
-    setShown(dy < 0 || nav.classList.contains('is-open'));
+    nav.classList.toggle('is-scrolled', window.scrollY > 4);
   }
 
   window.addEventListener('scroll', () => {
@@ -73,9 +38,7 @@
       requestAnimationFrame(update);
     }
   }, { passive: true });
-
-  // Opened part-way down the page (e.g. contact.html#book-demo): start tucked away.
-  if (lastY > nav.offsetTop + nav.offsetHeight) setFloating(true);
+  update();
 })();
 
 // Every section: blocks below the first screen arrive as they scroll into view
