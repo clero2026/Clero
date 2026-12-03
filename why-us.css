@@ -1,0 +1,345 @@
+/* Why Clero page (Figma "Clero –why us" 1435:2188, content frame 1394:6227).
+   Shared parts (tokens, nav, buttons, CTA band, footer) are in base.css. */
+
+.wy-accent { color: var(--coral); }
+
+/* ---------- Hero (1394:6640) ---------- */
+.wy-hero {
+  padding: 96px 0 calc(104px + var(--sec));
+  color: #fff;
+  background:
+    radial-gradient(50% 41.67% at 75% 58.33%, rgba(253, 101, 64, .28) 0%, rgba(253, 101, 64, 0) 100%),
+    linear-gradient(154.08deg, #0F131D 0%, #212638 100%);
+  overflow: hidden;
+}
+.wy-hero__inner { display: flex; align-items: center; gap: 56px; }
+.wy-hero__copy {
+  flex: 0 1 600px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.wy-hero__title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(42px, 5.28vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+.wy-hero__title span { display: block; }
+.wy-hero__lead { font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .7); }
+.wy-hero__cta { padding-top: 8px; }
+.wy-hero__visual { flex: 0 1 624px; min-width: 0; }
+.wy-hero__visual img { width: 100%; }
+
+/* ---------- Comparison table (1394:6641) ---------- */
+.compare { padding: calc(112px + var(--sec)) 0 calc(120px + var(--sec)); background: #fff; }
+.compare__head {
+  max-width: 768px;
+  margin-inline: auto;
+  padding-top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.compare__head h2 {
+  font: 600 48px/48px var(--body);
+  letter-spacing: -1.2px;
+  color: var(--ink);
+}
+.compare__head p { font-size: 18px; line-height: 28px; color: var(--grey-2); }
+
+.compare__wrap {
+  max-width: 1120px;
+  margin: 48px auto 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(16, 23, 41, .05);
+  overflow: hidden;
+}
+.compare__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.compare__col { width: 30.41%; } /* 340 of the 1118px inner width */
+.compare__table th,
+.compare__table td {
+  height: 64px;
+  padding: 0 28px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 16px;
+}
+.compare__table thead tr,
+.compare__table tbody tr:not(:last-child) { border-bottom: 1px solid #ECEDF1; }
+.compare__table thead th { background: #F8F8FB; font-weight: 600; line-height: 1.55; color: var(--grey); }
+.compare__table thead th:first-child { font-weight: 500; line-height: 20px; }
+.compare__table thead th:last-child { background: #FFE7E1; color: var(--orange); }
+.compare__table tbody th { font-weight: 500; line-height: 20px; color: var(--navy); }
+.compare__table tbody td { line-height: 1.55; color: var(--grey); }
+.compare__table tbody td:last-child { background: #FFF5F1; color: var(--navy); }
+.compare__cell { display: flex; align-items: center; gap: 14px; }
+/* The pointed-at row tints across all three columns, so it reads as one line */
+@media (hover: hover) {
+  .compare__table tbody th,
+  .compare__table tbody td { transition: background-color .2s; }
+  .compare__table tbody tr:hover th,
+  .compare__table tbody tr:hover td { background-color: #F8F8FB; }
+  .compare__table tbody tr:hover td:last-child { background-color: #FFEBE4; }
+}
+.compare__cell img { flex-shrink: 0; }
+
+/* ---------- One flow (1400:1842) ---------- */
+.flow {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(112px + var(--sec)) 0 calc(141px + var(--sec));
+  background: #15161C;
+  color: #fff;
+  text-align: center;
+}
+.flow__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.flow__title {
+  font: 600 54px/62px var(--body);
+  letter-spacing: -1.35px;
+}
+.flow__title span { display: block; }
+.flow__steps {
+  position: relative;
+  margin-top: 88px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 27px;
+}
+/* line joining the icon tiles, centre of the first tile to centre of the last */
+.flow__steps::before {
+  content: "";
+  position: absolute;
+  top: 54px;
+  left: calc((100% - 81px) / 8);
+  right: calc((100% - 81px) / 8);
+  height: 1px;
+  background: #fff;
+}
+.flow__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.flow__icon {
+  width: 108px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  border-radius: 27px;
+  background: #fff;
+  box-shadow:
+    0 9px 28.8px -9px rgba(87, 0, 174, .15),
+    0 33.8px 76.7px -22.6px rgba(87, 0, 174, .25);
+}
+.flow__step h3 { padding-top: 13.5px; font: 600 20.3px/32px var(--body); }
+.flow__step p { max-width: 225px; font-size: 15.8px; line-height: 22.56px; }
+
+/* ---------- Numbered reasons (1394:6642) ---------- */
+.reasons { padding: calc(112px + var(--sec)) 0; background: #F8F8FB; }
+.reasons__inner { display: flex; align-items: flex-start; gap: 80px; }
+.reasons__intro {
+  flex: 0 0 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+.reasons__intro h2 {
+  font: 300 56px/1.1 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.reasons__intro p { font-size: 16px; line-height: 1.55; color: var(--grey); }
+.reasons__list { flex: 1; min-width: 0; }
+.reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 28px 0;
+  border-top: 1px solid #DFE1E8;
+}
+.reason__num {
+  flex: 0 0 76px;
+  height: 68px;
+  font: 300 56px/1.1 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--orange);
+}
+.reason__text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reason h3 { font: 500 24px/1.2 var(--display); color: var(--navy); }
+.reason p { font-size: 16px; line-height: 1.55; color: var(--grey); }
+
+/* ---------- Mission (1394:5698) ---------- */
+.mission {
+  position: relative;
+  overflow: hidden;
+  padding: calc(120px + var(--sec)) 0;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(45.45% 31.25% at 50% 50%, rgba(253, 101, 64, .22) 0%, rgba(253, 101, 64, 0) 100%),
+    var(--footer);
+}
+/* Two cropped, tilted Clero marks bleeding off the top-left and bottom-right corners */
+.mission__mark { position: absolute; pointer-events: none; }
+.mission__mark--left { top: 0; left: 0; width: 226px; }
+.mission__mark--right { right: 0; bottom: 0; width: 220.5px; }
+.mission__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.mission__eyebrow {
+  font: 600 20px/26px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--coral-soft);
+}
+.mission__statement {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+.mission__statement > span { display: block; }
+/* why-us.js: words light up in reading order as the statement scrolls up (motion allowed only) */
+.mission__statement.is-scrub .mission__word { opacity: .2; transition: opacity .4s ease-out; }
+.mission__statement.is-scrub .mission__word.is-lit { opacity: 1; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .wy-hero { padding: 72px 0 calc(80px + var(--sec)); }
+  .wy-hero__inner { flex-direction: column; align-items: stretch; gap: 48px; }
+  .wy-hero__copy { flex: none; max-width: 600px; }
+  .wy-hero__visual { flex: none; align-self: center; width: 100%; max-width: 624px; }
+
+  .compare { padding: calc(96px + var(--sec)) 0; }
+  .compare__table th,
+  .compare__table td { padding: 0 20px; }
+
+  .flow { padding: calc(96px + var(--sec)) 0 calc(112px + var(--sec)); }
+  .flow__steps { margin-top: 72px; padding-inline: var(--pad); gap: 20px; }
+  .flow__steps::before {
+    left: calc(var(--pad) + (100% - 2 * var(--pad) - 60px) / 8);
+    right: calc(var(--pad) + (100% - 2 * var(--pad) - 60px) / 8);
+  }
+
+  .reasons { padding: calc(96px + var(--sec)) 0; }
+  .reasons__inner { flex-direction: column; gap: 56px; }
+  .reasons__intro { flex: none; max-width: 560px; }
+  .reasons__list { width: 100%; }
+
+  .mission { padding: calc(104px + var(--sec)) 0; }
+  .mission__statement { font-size: clamp(40px, 5.4vw, 56px); }
+}
+
+@media (max-width: 720px) {
+  .wy-hero { padding: 56px 0 calc(64px + var(--sec)); }
+  .wy-hero__inner { gap: 40px; }
+
+  .compare { padding: calc(72px + var(--sec)) 0 calc(80px + var(--sec)); }
+  .compare__head h2 { font-size: 34px; line-height: 1.1; letter-spacing: -0.8px; }
+  .compare__head p { font-size: 16px; line-height: 1.55; }
+  .compare__wrap { margin-top: 36px; border-radius: 16px; }
+  /* Each row becomes a small card: the need on top, old way and Clero side by side */
+  .compare__table,
+  .compare__table tbody { display: block; }
+  .compare__table colgroup { display: none; }
+  .compare__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .compare__table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .compare__table tbody th { grid-column: 1 / -1; height: auto; padding: 18px 16px 10px; }
+  .compare__table tbody td { display: block; height: auto; padding: 10px 16px 16px; }
+  .compare__table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: var(--grey);
+  }
+  .compare__table tbody td:last-child::before { color: var(--orange); }
+  .compare__cell { align-items: flex-start; gap: 10px; font-size: 15px; }
+  .compare__cell img { width: 20px; height: 20px; margin-top: 2px; }
+
+  .flow { padding: calc(72px + var(--sec)) 0 calc(80px + var(--sec)); }
+  .flow__title { font-size: 32px; line-height: 38px; letter-spacing: -0.8px; }
+  .flow__steps { margin-top: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
+  .flow__steps::before { display: none; }
+  .flow__icon { width: 84px; height: 84px; border-radius: 22px; }
+  .flow__icon img { width: 34px; height: 34px; }
+  .flow__step h3 { padding-top: 8px; font-size: 18px; line-height: 26px; }
+  .flow__step p { font-size: 15px; line-height: 21px; }
+
+  .reasons { padding: calc(72px + var(--sec)) 0; }
+  .reasons__inner { gap: 44px; }
+  .reasons__intro h2 { font-size: 40px; }
+  .reason { gap: 18px; padding: 24px 0; }
+  .reason__num { flex-basis: 48px; height: auto; font-size: 40px; }
+  .reason__text { padding-top: 4px; }
+  .reason h3 { font-size: 21px; }
+
+  .mission { padding: calc(88px + var(--sec)) 0; }
+  .mission__mark--left { width: 120px; }
+  .mission__mark--right { width: 117px; }
+  .mission__eyebrow { font-size: 16px; line-height: 22px; }
+  .mission__statement { font-size: 34px; }
+  .mission__statement span { display: inline; }
+}
+
+/* ---------- Section interactions (why us) ---------- */
+/* The intro stays in view while the five reasons scroll past it (wide screens only) */
+@media (min-width: 1101px) {
+  .reasons__intro { position: sticky; top: 112px; }
+}
+.reason__num { transition: color .25s, translate .35s var(--ease-out); }
+.flow__icon { transition: translate .35s var(--ease-out), box-shadow .35s; }
+@media (hover: hover) {
+  .reason:hover .reason__num { color: var(--coral); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reason:hover .reason__num { translate: 6px 0; }
+  .flow__step:hover .flow__icon { translate: 0 -6px; }
+}
+/* The line joining the four steps draws across as they arrive, one step at a time */
+.flow__steps.rv-stagger { --rv-step: 220ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .flow__steps.rv-stagger::before { scale: 0 1; transform-origin: left center; }
+  .flow__steps.rv-stagger.rv-in::before { scale: 1 1; transition: scale 1.1s var(--ease-out) .1s; }
+}

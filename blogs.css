@@ -1,0 +1,143 @@
+/* Clero website – Blogs page (Figma "Blogs 234", node 1435:2540).
+   Shared tokens, nav, CTA band and footer come from base.css. */
+
+/* ---------- Featured article (1435:2492) ---------- */
+.featured { background: #fff; padding-top: 112px; padding-bottom: var(--sec); }
+.featured__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+.featured__media {
+  flex: 0 1 720px;
+  min-width: 0;
+  width: 720px;
+  border-radius: 24px;
+}
+.featured__img {
+  width: 100%;
+  aspect-ratio: 720 / 470;
+  object-fit: cover;
+}
+.featured__text {
+  flex: 1 1 496px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.featured__title {
+  font: 300 46px/52px var(--display);
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+.featured__lead { font-size: 18px; line-height: 28px; color: var(--grey-2); }
+
+/* Whole card is clickable through the title link; the focus ring wraps the card. */
+.featured__title a::after,
+.post h3 a::after { content: ""; position: absolute; inset: 0; }
+.featured__title a:focus-visible,
+.post h3 a:focus-visible { outline: none; }
+.featured__title a:focus-visible::after,
+.post h3 a:focus-visible::after { outline: 2px solid var(--coral); outline-offset: 8px; }
+.featured__title a:focus-visible::after { border-radius: 28px; }
+.post h3 a:focus-visible::after { border-radius: 24px; }
+
+.featured__inner:hover .featured__title a,
+.post:hover h3 a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.featured__inner:hover .text-link,
+.post:hover .text-link { color: var(--orange); }
+
+/* ---------- Latest articles (1435:2428) ---------- */
+.latest { background: #fff; padding: calc(120px + var(--sec)) 0; }
+.latest__inner { display: flex; flex-direction: column; gap: 56px; }
+.latest__head { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+
+.chips { display: flex; align-items: center; gap: 10px; }
+.chip {
+  flex-shrink: 0;
+  padding: 11px 20px;
+  border: 1px solid #DCDFE6;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 15px/18px var(--body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s, transform .14s var(--ease-out);
+}
+.chip:hover { border-color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .chip:active { transform: scale(.95); }
+}
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip:focus-visible { border-radius: 999px; }
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 32px;
+}
+.posts > [hidden] { display: none; }
+/* Cards that come back into the list after a chip is used fade in, one after another (blogs.js) */
+.posts > li.is-entering { animation: swap-fade .3s ease-out both; animation-delay: calc(var(--i, 0) * 50ms); }
+@media (prefers-reduced-motion: no-preference) {
+  .posts > li.is-entering { animation-name: swap-in; animation-duration: .45s; animation-timing-function: var(--ease-out); }
+}
+.post { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.post img {
+  width: 100%;
+  aspect-ratio: 405.33 / 280;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.post h3 { font: 600 22px/30px var(--body); color: var(--ink); }
+.post__text { font-size: 16px; line-height: 24px; color: var(--grey-2); }
+
+.latest__more { display: flex; justify-content: center; padding-top: 8px; }
+.btn--outline {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid rgba(16, 23, 41, .15);
+}
+.btn--outline:hover { background: var(--bg-soft); border-color: rgba(16, 23, 41, .35); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .featured { padding-top: 72px; }
+  .featured__inner { flex-direction: column; align-items: stretch; gap: 40px; }
+  .featured__media { flex: none; width: 100%; }
+  .featured__text { flex: none; max-width: 640px; }
+
+  .latest { padding: calc(96px + var(--sec)) 0; }
+  .latest__head { flex-direction: column; align-items: flex-start; }
+  .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Chip row scrolls inside itself when it is wider than the screen */
+  .chips {
+    align-self: stretch;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    margin: -4px calc(-1 * var(--pad));
+    padding: 4px var(--pad);
+    scroll-padding-inline: var(--pad);
+  }
+}
+
+@media (max-width: 720px) {
+  .featured { padding-top: 40px; }
+  .featured__inner { gap: 28px; }
+  .featured__media { border-radius: 20px; }
+  .featured__text { gap: 20px; }
+  .featured__title { font-size: clamp(32px, 8.5vw, 40px); line-height: 1.13; letter-spacing: -0.6px; }
+  .featured__lead { font-size: 16px; line-height: 26px; }
+
+  .latest { padding: calc(72px + var(--sec)) 0 calc(80px + var(--sec)); }
+  .latest__inner { gap: 40px; }
+  .latest__title { font-size: 36px; line-height: 1.12; letter-spacing: -0.8px; }
+  .posts { grid-template-columns: 1fr; row-gap: 48px; }
+  .post h3 { font-size: 20px; line-height: 28px; }
+  .latest__more { padding-top: 0; }
+}

@@ -1,0 +1,540 @@
+/* Clero website – About us page (Figma frame "about us cler", node 1400:2192).
+   Shared tokens, nav, buttons, CTA band and footer come from base.css. */
+
+/* ---------- Hero (1410:1211 image + 1400:2209 copy) ---------- */
+.ab-hero {
+  position: relative;
+  min-height: 689px;
+  padding: 138px 0 calc(80px + var(--sec));
+  color: #fff;
+  background: #2B2520;
+  overflow: hidden;
+}
+.ab-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ab-hero__inner { position: relative; z-index: 1; }
+.ab-hero__copy {
+  width: 708px;
+  max-width: 100%;
+  margin-left: -30px; /* Figma puts the copy at x 50, 30px left of the 80px page margin */
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.ab-hero__title {
+  font-family: var(--display);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+.ab-hero__title span { display: block; }
+.ab-hero__l1 { font-size: clamp(40px, 5.56vw, 80px); }
+.ab-hero__l2 { font-size: clamp(36px, 5vw, 72px); }
+.ab-hero__sub { font-size: 18px; line-height: 1.55; }
+
+/* ---------- Our story (1400:2224) ---------- */
+.story { padding: calc(120px + var(--sec)) 0; background: #fff; }
+/* Side by side, the photo is exactly as tall as the text next to it: the frame stretches to the
+   text column and the photo fills it (cropped, never distorted). */
+.story__inner { display: flex; align-items: stretch; gap: 64px; }
+.story__media { flex: 0 0 43.36%; position: relative; } /* 555px of the 1280px container */
+.story__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+}
+.story__text { flex: 1; min-width: 0; }
+/* Trim the space above the first capital and below the last line so the text's ink lines up
+   with the photo's top and bottom edges (browsers without text-box keep the normal line box) */
+.story__text > .story__statement:first-of-type { text-box: trim-start cap alphabetic; }
+.story__body > p:last-child { text-box: trim-end cap alphabetic; }
+.story__statement {
+  font: 300 clamp(26px, 2.78vw, 40px)/1.28 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.story__statement--accent { margin-top: 1.28em; color: var(--coral); }
+.story__statement--accent span { color: var(--orange); }
+.story__statement--accent .story__dot { color: var(--navy); }
+.story__body {
+  margin-top: 40px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--grey);
+}
+
+/* ---------- How it works (1447:1706) ---------- */
+.steps { padding: calc(120px + var(--sec)) 0; background: var(--bg-cool); }
+.steps__title {
+  font: 300 clamp(40px, 4.45vw, 64px)/1.04 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.steps__list {
+  margin: 72px 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.step__marker { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.step__num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+  font: 600 15px var(--mono);
+}
+.step__line { position: relative; flex: 1; height: 2px; background: #E3E5EC; }
+
+/* Scroll progress (about.js, motion allowed only): each number lights up and the line to the
+   next step fills as the row scrolls up the screen. Without the script it stays as in Figma. */
+.step__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--coral);
+  transform-origin: left center;
+  transform: scaleX(var(--fill, 0));
+}
+.steps__list.is-scrub .step__num { background: #E3E5EC; color: var(--grey); transition: background-color .3s, color .3s; }
+.steps__list.is-scrub .step h3,
+.steps__list.is-scrub .step p { opacity: .45; transition: opacity .4s ease-out; }
+.steps__list.is-scrub .step.is-on .step__num { background: var(--coral); color: #fff; animation: pick .45s var(--ease-out); }
+.steps__list.is-scrub .step.is-on h3,
+.steps__list.is-scrub .step.is-on p { opacity: 1; }
+.step h3 {
+  padding-right: 40px;
+  font: 500 26px/1.2 var(--display);
+  color: var(--navy);
+}
+.step p {
+  margin-top: 10px;
+  padding-right: 36px; /* Figma 40px; 4px less keeps the 4-line wrap when a 15px scrollbar narrows the page */
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--grey-2);
+}
+
+/* ---------- Integrations (1413:1575) ---------- */
+.integrations { padding: calc(112px + var(--sec)) 0; background: var(--navy); color: #fff; overflow: hidden; }
+.integrations__head { max-width: 1100px; margin: 0 auto 56px; text-align: center; }
+.integrations__head h2 {
+  font: 300 clamp(36px, 3.89vw, 56px)/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+.integrations__head p {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .65);
+}
+.integrations__head p span { display: block; }
+
+/* Orbit is free-positioned in Figma (1280 × 496); every item sits at its Figma centre in %. */
+.orbit {
+  position: relative;
+  width: min(1280px, 100%);
+  margin-inline: auto;
+  aspect-ratio: 1280 / 496;
+}
+.orbit__rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.orbit__core {
+  position: absolute;
+  left: 50%;
+  top: 46.33%;
+  width: 14.22%;
+  aspect-ratio: 182 / 174;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(253, 101, 64, .5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  box-shadow: 0 0 68px rgba(253, 101, 64, .45);
+}
+.orbit__core img { width: 60.3%; }
+.orbit__pills { position: absolute; inset: 0; }
+.pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: 600 15px/18px var(--body);
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+.pill--android  { left: 49.65%; top: 4.30%; }
+.pill--whatsapp { left: 15.27%; top: 18.35%; }
+.pill--rfid     { left: 84.26%; top: 18.35%; }
+.pill--barcode  { left: 8.59%;  top: 46.17%; }
+.pill--gst      { left: 91.09%; top: 46.17%; }
+.pill--excel    { left: 20.66%; top: 74.80%; }
+.pill--windows  { left: 81.64%; top: 74.80%; }
+.pill--pdf      { left: 49.26%; top: 92.81%; }
+
+/* ---------- Features (1413:1491) ---------- */
+.features { padding: calc(120px + var(--sec)) 0 calc(80px + var(--sec)); background: #fff; }
+.features__head { max-width: 768px; margin: 0 auto 64px; padding-top: 2px; text-align: center; }
+.features__head h2 {
+  font: 300 clamp(34px, 3.34vw, 48px)/1 var(--display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.features__head p { margin-top: 16px; font-size: 18px; line-height: 28px; color: var(--grey-2); }
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 17px;
+  max-width: 1072px;
+  margin-inline: auto;
+}
+.fcard {
+  min-height: 202px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .6);
+  box-shadow: 0 4px 17px -4px rgba(112, 61, 198, .08);
+}
+.fcard__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 20px;
+  background: #FFE2DA;
+}
+.fcard h3 { margin-top: 20px; font: 600 18px/28px var(--body); color: var(--ink); }
+.fcard p { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--grey-2); }
+
+/* ---------- Small details bento (1400:2232) ---------- */
+.details { padding: calc(112px + var(--sec)) 0; background: #F8F8FB; }
+.details__title {
+  font: 300 clamp(36px, 3.89vw, 56px)/1.1 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.details__rows { margin-top: 64px; display: flex; flex-direction: column; gap: 24px; }
+.details__row {
+  display: grid;
+  grid-template-columns: minmax(0, 820fr) minmax(0, 436fr);
+  gap: 24px;
+  min-height: 300px;
+}
+.details__row--flip { grid-template-columns: minmax(0, 436fr) minmax(0, 820fr); }
+.dcard { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; }
+.dcard--dark {
+  justify-content: center;
+  padding: 36px 36px 36px 44px;
+  background:
+    radial-gradient(50% 35.7% at 30% 100%, rgba(253, 101, 64, .25), rgba(253, 101, 64, 0)),
+    #111622;
+  color: #fff;
+}
+.dcard--dark h3 { margin-top: 14px; font: 500 clamp(24px, 2.23vw, 32px)/1.15 var(--display); }
+.dcard--dark .dcard__text {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .7);
+}
+.dcard--stat { justify-content: flex-end; padding: 40px; background: #FFE7E1; }
+.dcard__num {
+  display: block;
+  font: 300 clamp(64px, 6.67vw, 96px)/1.1 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--orange);
+}
+.dcard__label { display: block; margin-top: 10px; font: 500 24px/1.2 var(--display); color: var(--navy); }
+.dcard--stat .dcard__text { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--grey); }
+
+/* ---------- Four things image band (1400:2246 image + 1410:1315 copy) ---------- */
+.promise {
+  position: relative;
+  min-height: 556px;
+  padding: calc(167px + var(--sec)) 0 calc(128px + var(--sec));
+  color: #fff;
+  background: #1B1715;
+  overflow: hidden;
+}
+.promise__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.promise__inner { position: relative; z-index: 1; padding-left: 10px; }
+.promise__title {
+  padding-left: 26px;
+  font: 300 clamp(34px, 3.62vw, 52px)/1.04 var(--display);
+  letter-spacing: -0.015em;
+}
+.promise__cols {
+  margin-top: 53px;
+  max-width: 1251px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.promise__cols li { padding: 4px 28px; }
+.promise__cols li + li { border-left: 1px solid rgba(255, 255, 255, .14); }
+.promise__cols .eyebrow { display: block; }
+.promise__cols h3 { margin-top: 12px; font: 500 24px/1.2 var(--display); }
+.promise__cols p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .62);
+}
+
+/* ---------- FAQ (1413:2257) – every answer is visible in the design ---------- */
+.faq { padding: calc(120px + var(--sec)) 0; background: var(--bg-cool); }
+.faq__inner { display: flex; align-items: flex-start; gap: 80px; }
+.faq__intro { flex: 0 0 34.375%; } /* 440px of the 1280px container */
+.faq__intro h2 {
+  margin-top: 20px;
+  font: 300 clamp(34px, 3.34vw, 48px)/1.1 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.faq__lead { margin-top: 20px; font-size: 18px; line-height: 1.55; color: var(--grey); }
+.faq__lead a {
+  text-decoration: underline;
+  text-decoration-color: rgba(107, 114, 128, .45);
+  text-underline-offset: 3px;
+  transition: color .2s, text-decoration-color .2s;
+}
+.faq__lead a:hover { color: var(--orange); text-decoration-color: currentColor; }
+.faq__list { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.faq__item {
+  border: 1px solid #ECECF1;
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color .2s;
+}
+.faq__item:hover { border-color: #DCDEE6; }
+.faq__item h3 { font: 600 20px/28px var(--body); color: var(--ink); }
+/* The whole question row is the button; padding lives here so the full card top is clickable. */
+.faq__q {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 28px;
+  border: 0;
+  border-radius: 15px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* The keyboard ring goes round the whole card, so it never cuts through an open answer */
+.faq__q:focus-visible { outline: none; }
+.faq__item:has(.faq__q:focus-visible) { outline: 2px solid var(--coral); outline-offset: 3px; }
+.faq__a { margin-top: -16px; } /* 8px between question and answer, as in Figma */
+.faq__a-inner p { padding: 0 28px 24px; font-size: 16px; line-height: 26px; color: var(--grey-2); }
+
+/* Accordion (about.js adds .is-accordion; without JS every answer stays open) */
+.faq__icon { display: none; }
+.is-accordion .faq__icon {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-cool);
+  transition: background-color .2s;
+}
+.is-accordion .faq__icon::before,
+.is-accordion .faq__icon::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 13.25px;
+  width: 12px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--ink);
+  transition: background-color .2s, opacity .2s;
+}
+.is-accordion .faq__icon::after { transform: rotate(90deg); }
+.faq__q:hover .faq__icon { background: #ECEDF2; }
+.faq__q[aria-expanded="true"] .faq__icon { background: var(--peach); }
+.faq__q[aria-expanded="true"] .faq__icon::before,
+.faq__q[aria-expanded="true"] .faq__icon::after { background: var(--orange); }
+.faq__q[aria-expanded="true"] .faq__icon::after { opacity: 0; }
+
+.is-accordion .faq__a { display: grid; grid-template-rows: 1fr; }
+.is-accordion .faq__a-inner { min-height: 0; overflow: hidden; }
+.is-accordion .faq__item.is-closed .faq__a { grid-template-rows: 0fr; margin-top: 0; opacity: 0; visibility: hidden; }
+.is-accordion.is-ready .faq__a { transition: opacity .2s, visibility 0s; }
+.is-accordion.is-ready .faq__item.is-closed .faq__a { transition: opacity .15s, visibility 0s .15s; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Answers open by growing their row; the + turns into a − */
+  .is-accordion.is-ready .faq__a {
+    transition: grid-template-rows .4s var(--ease-out), margin-top .4s var(--ease-out), opacity .3s .05s, visibility 0s;
+  }
+  .is-accordion.is-ready .faq__item.is-closed .faq__a {
+    transition: grid-template-rows .3s var(--ease-out), margin-top .3s var(--ease-out), opacity .15s, visibility 0s .3s;
+  }
+  .is-accordion .faq__icon::after { transition: background-color .2s, transform .35s var(--ease-out); }
+  .faq__q[aria-expanded="true"] .faq__icon::after { opacity: 1; transform: rotate(180deg); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .ab-hero { min-height: 600px; padding: 112px 0 calc(96px + var(--sec)); }
+  .ab-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .15) 100%);
+  }
+  .ab-hero__img { object-position: 65% center; }
+  .ab-hero__copy { margin-left: 0; }
+
+  .story__inner { flex-direction: column; gap: 48px; }
+  .story__media { flex: none; width: 100%; max-width: 640px; aspect-ratio: 555 / 433; }
+
+  .steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+  .step:nth-child(2n) .step__line { visibility: hidden; }
+
+  .orbit { width: calc(100% - 120px); }
+  .pill { padding: 10px 18px; font-size: 14px; }
+
+  .features__grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: none;
+  }
+
+  .details__row,
+  .details__row--flip { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 280px; }
+  .dcard--dark { padding: 36px; }
+  .dcard--stat { padding: 36px; }
+
+  .promise { min-height: 0; padding: calc(96px + var(--sec)) 0; }
+  .promise::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .3); }
+  .promise__inner { padding-left: 0; }
+  .promise__title { padding-left: 28px; }
+  .promise__cols { margin-top: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .promise__cols li:nth-child(odd) { border-left: 0; }
+
+  .faq__inner { flex-direction: column; gap: 48px; }
+  .faq__intro { flex: none; width: auto; max-width: 600px; }
+}
+
+@media (max-width: 720px) {
+  .ab-hero { min-height: 0; padding: 88px 0 calc(80px + var(--sec)); }
+  .ab-hero::after { background: rgba(0, 0, 0, .45); }
+  .ab-hero__sub { font-size: 16px; }
+
+  .story { padding: calc(72px + var(--sec)) 0; }
+  .story__inner { gap: 36px; }
+  .story__body { margin-top: 28px; font-size: 16px; }
+
+  .steps { padding: calc(72px + var(--sec)) 0; }
+  .steps__list { margin: 48px 0; grid-template-columns: 1fr; row-gap: 36px; }
+  .step__line { display: none; }
+  .step__marker { margin-bottom: 20px; }
+  .step h3, .step p { padding-right: 0; }
+
+  .integrations { padding: calc(72px + var(--sec)) 0; }
+  .integrations__head { margin-bottom: 40px; }
+  .integrations__head p { font-size: 16px; }
+  .integrations__head p span { display: inline; }
+  .orbit {
+    width: 100%;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+  .orbit__rings { display: none; }
+  .orbit__core { position: relative; left: auto; top: auto; width: 132px; transform: none; }
+  .orbit__pills { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .pill { position: static; transform: none; }
+
+  .features { padding: calc(72px + var(--sec)) 0 calc(56px + var(--sec)); }
+  .features__head { margin-bottom: 40px; }
+  .features__head h2 { line-height: 1.1; }
+  .features__head p { font-size: 16px; line-height: 26px; }
+  .fcard { min-height: 0; }
+
+  .details { padding: calc(72px + var(--sec)) 0; }
+  .details__rows { margin-top: 40px; gap: 16px; }
+  .details__row,
+  .details__row--flip { grid-template-columns: 1fr; gap: 16px; min-height: 0; }
+  .dcard--dark, .dcard--stat { padding: 32px 24px; }
+  .dcard--dark { min-height: 260px; }
+
+  .promise { padding: calc(72px + var(--sec)) 0; }
+  .promise::after { background: rgba(0, 0, 0, .45); }
+  .promise__title { padding-left: 0; }
+  .promise__cols { margin-top: 36px; grid-template-columns: 1fr; row-gap: 0; }
+  .promise__cols li { padding: 24px 0; }
+  .promise__cols li:first-child { padding-top: 0; }
+  .promise__cols li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+
+  .faq { padding: calc(72px + var(--sec)) 0; }
+  .faq__inner { gap: 36px; }
+  .faq__lead { font-size: 16px; }
+  .faq__q { padding: 20px; gap: 16px; }
+  .faq__a { margin-top: -12px; }
+  .faq__a-inner p { padding: 0 20px 20px; }
+  .faq__item h3 { font-size: 18px; line-height: 26px; }
+}
+
+/* ---------- Section interactions (about) ---------- */
+.fcard { transition: background-color .25s, border-color .25s, box-shadow .25s; }
+.fcard__icon { transition: background-color .25s, scale .35s var(--ease-out); }
+.pill { transition: background-color .2s, color .2s; }
+.promise__cols .eyebrow { transition: color .2s; }
+.dcard__num { transition: color .25s; }
+@media (hover: hover) {
+  .fcard:hover { background: #fff; border-color: #fff; box-shadow: 0 16px 36px -12px rgba(112, 61, 198, .18); }
+  .fcard:hover .fcard__icon { background: #FFCDBE; }
+  .pill:hover { background: var(--peach); color: var(--orange); }
+  .promise__cols li:hover .eyebrow { color: #fff; }
+  .dcard--stat:hover .dcard__num { color: var(--coral); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fcard:hover .fcard__icon { scale: 1.08; }
+}
+
+/* Orbit: when the pills pop in, a ring of light leaves the Clero mark, and the dashed
+   orbits keep turning slowly while the section is on screen (site.js adds .is-live). */
+.orbit__core::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(253, 101, 64, .7);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes core-ring { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 1.9; } }
+@keyframes orbit-dash { to { stroke-dashoffset: -140; } }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit:has(.orbit__pills.rv-in) .orbit__core::after { animation: core-ring 1.6s var(--ease-out) .1s 2; }
+  .orbit__rings ellipse { animation: orbit-dash 24s linear infinite paused; }
+  .orbit__rings ellipse + ellipse { animation-direction: reverse; animation-duration: 18s; }
+  .orbit.is-live .orbit__rings ellipse { animation-play-state: running; }
+}

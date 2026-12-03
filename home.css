@@ -1,0 +1,427 @@
+/* Home page (Figma "hom15", node 1427:1235). Shared parts are in base.css. */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: 1143px;
+  overflow: hidden;
+  overflow: clip; /* the 1440px background art must never make the hero scrollable */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--pad);
+  color: #fff;
+  background:
+    radial-gradient(ellipse 45% 35% at 50% 85%, rgba(253, 101, 64, .38), rgba(253, 101, 64, 0)),
+    linear-gradient(180deg, #0F131D 0%, #1E2436 55%, #342E3B 100%);
+}
+.hero__bg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 1143px;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hero > :not(.hero__bg) { position: relative; z-index: 1; }
+.hero .nav {
+  z-index: 20;
+  align-self: stretch;
+  margin-inline: calc(-1 * var(--pad));
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, .03);
+}
+
+.hero__copy {
+  margin-top: 72px;
+  width: 1040px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+.hero__title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 80px;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+.hero__title span, .hero__sub span { display: block; }
+.accent { color: var(--coral); }
+.hero__sub { font-size: 20px; line-height: 1.5; color: rgba(255, 255, 255, .72); }
+.hero__copy .btn-row { padding-top: 8px; }
+
+.hero__visual {
+  margin-top: 72px;
+  width: 1210px;
+  max-width: 100%;
+  height: 662px;
+  flex-shrink: 0;
+  padding: 12px 12px 0;
+  border-radius: 20px 20px 0 0;
+  background: rgba(255, 255, 255, .12);
+  box-shadow: 0 -10px 51px rgba(0, 0, 0, .35);
+  overflow: hidden;
+}
+.hero__visual img { width: 100%; box-shadow: 0 4px 25.6px 7px rgba(16, 23, 41, .14); }
+/* The dashboard starts tipped back and turns to face the visitor over the first ~520px of scrolling.
+   Browsers without scroll-linked animation simply show it flat, as in Figma. */
+@keyframes screen-up {
+  from { transform: perspective(1400px) rotateX(14deg) scale(.95); }
+  to { transform: perspective(1400px) rotateX(0deg) scale(1); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__visual {
+      transform-origin: 50% 100%;
+      animation: screen-up linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 520px;
+    }
+  }
+}
+
+/* ---------- Why Clero ---------- */
+.why { background: var(--bg-soft); padding: calc(120px + var(--sec) * 2) 0 calc(120px + var(--sec)); }
+.why__head { max-width: 720px; display: flex; flex-direction: column; gap: 20px; }
+.why__head .h-display { line-height: 1.1; letter-spacing: -0.01em; color: var(--navy); }
+.lead { max-width: 600px; font-size: 18px; line-height: 1.55; color: var(--grey); }
+.why__grid { margin-top: 72px; display: flex; align-items: center; gap: 56px; }
+.why__col { flex: 1; display: flex; flex-direction: column; gap: 72px; }
+.why__img { width: 432px; height: 541px; flex-shrink: 0; object-fit: cover; }
+
+.feature { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.feature__num {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #FFE7E1;
+  color: var(--orange);
+  font: 600 15px var(--mono);
+}
+.feature h3 { font: 500 24px/1.2 var(--display); color: var(--navy); }
+.feature p { font-size: 16px; line-height: 1.55; color: var(--grey); }
+
+/* ---------- Modules (tabs) ---------- */
+.modules { background: #fff; padding: calc(120px + var(--sec)) 0 calc(129px + var(--sec) * 2); }
+.modules__inner { display: flex; flex-direction: column; align-items: center; }
+.modules__title { margin-top: -5px; line-height: 54.71px; letter-spacing: -1.368px; text-align: center; }
+
+.tabs {
+  position: relative;
+  margin-top: 40px;
+  display: inline-flex;
+  gap: 4.56px;
+  padding: 6.84px;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 999px;
+  border: 1.14px solid rgba(255, 255, 255, .12);
+  background: rgba(235, 235, 235, .3);
+  scrollbar-width: none;
+}
+.tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 11.4px 25.08px;
+  border-radius: 999px;
+  font: 500 17.1px/22.8px var(--body);
+  color: var(--navy);
+  white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+.tab:hover { background: rgba(16, 23, 41, .05); }
+.tab[aria-selected="true"] { background: var(--coral); color: #fff; }
+
+/* Coral pill that slides to the chosen tab (added by script.js; without JS the tab itself is coral) */
+.tabs__pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 999px;
+  background: var(--coral);
+  pointer-events: none;
+}
+.tabs--pill .tab { position: relative; z-index: 1; transition: background-color .2s, color .1s; }
+@media (prefers-reduced-motion: reduce) {
+  .tabs--pill .tab { transition: background-color .2s; } /* labels switch in the same frame the pill jumps */
+}
+.tabs--pill .tab[aria-selected="true"],
+.tabs--pill .tab[aria-selected="true"]:hover { background: transparent; }
+
+.screen { margin-top: 35.2px; width: 100%; } /* the screenshot swaps instantly; only the tab pill moves */
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabs--pill.is-ready .tabs__pill { transition: transform .45s var(--ease-out), width .45s var(--ease-out); }
+  /* the new label turns white as the pill arrives under it, not before */
+  .tabs--pill.is-ready .tab[aria-selected="true"] { transition: background-color .2s, color .2s .12s; }
+}
+.screen__panel img { width: 100%; box-shadow: 0 4.56px 29.2px 7.98px rgba(16, 23, 41, .14); }
+
+/* ---------- Demo banner ---------- */
+.banner { position: relative; height: 704px; overflow: hidden; background: #fff; }
+.banner__img {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  height: 692.67px;
+  max-width: none;
+  object-fit: cover;
+}
+.banner__inner { position: relative; height: 584px; }
+.banner__sparkle { position: absolute; left: 174px; top: 125.5px; }
+.banner__copy {
+  position: absolute;
+  left: -13px;
+  top: 161px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.banner h2 {
+  width: 664px;
+  font: 500 60px/66px var(--display);
+  letter-spacing: -1.5px;
+  color: #fff;
+}
+.banner p { margin-top: 20px; font-size: 18px; line-height: 28px; color: rgba(255, 255, 255, .85); }
+.btn-demo {
+  margin-top: 21px;
+  margin-left: -3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--coral);
+  font: 500 16px/24px var(--body);
+  box-shadow: 0 1px 1.7px -1px rgba(0, 0, 0, .1), 0 1px 2.55px rgba(0, 0, 0, .1);
+  transition: background-color .2s;
+}
+.btn-demo:hover { background: var(--peach); }
+
+/* ---------- RFID & barcode strip ---------- */
+.strip { background: var(--bg-soft); padding: calc(120px + var(--sec) * 2) var(--pad) calc(120px + var(--sec)); }
+.strip__inner { width: 1123px; max-width: 100%; margin-inline: auto; }
+.strip__head {
+  height: 186px;
+  margin-bottom: 10px;
+  padding-top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.strip__head h2 { width: 946px; flex-shrink: 0; line-height: 48px; }
+.strip__head p { max-width: 768px; font-size: 18px; line-height: 28px; color: var(--grey-2); }
+.strip__row { display: flex; align-items: center; gap: 105px; }
+.strip__row > img { width: 667px; height: 537px; flex-shrink: 0; object-fit: cover; }
+.strip__list { width: 363.33px; height: 536px; flex-shrink: 0; display: flex; flex-direction: column; gap: 78px; }
+.strip__list li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: #FFE2DA;
+}
+.strip__list h3 { padding-top: 12px; font: 600 18px/28px var(--body); color: var(--ink); }
+
+/* ---------- RFID reader ---------- */
+.reader { background: var(--navy); color: #fff; padding: calc(120px + var(--sec)) 0; }
+.reader__top { display: flex; align-items: center; gap: 80px; }
+.reader__copy { width: 520px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.reader h2 { font: 300 52px/1.06 var(--display); letter-spacing: -0.015em; }
+.reader__lead { font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, .62); }
+.reader__bullets { font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .9); }
+.reader__bullets li + li { margin-top: 10px; }
+.reader__bullets li::before { content: "•\00a0\00a0"; }
+.reader__photo {
+  flex: 1;
+  height: 480px;
+  padding: 40px;
+  border-radius: 28px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.reader__photo img { width: 318px; height: 400px; object-fit: contain; }
+
+.specs { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .05);
+}
+.spec strong { font: 500 34px/1.2 var(--display); color: #fff; }
+.spec span { font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .62); }
+
+/* ---------- SEO: jewellery software India ---------- */
+.seo { background: var(--bg-cool); padding: calc(120px + var(--sec)) 0; }
+.seo__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.seo__head h2 { width: 747px; }
+.seo__head p { width: 460px; font-size: 18px; line-height: 28px; color: var(--grey-2); }
+.seo__cols { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.seo__col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.seo__col h3 { font: 500 28px/1.2 var(--display); color: var(--navy); }
+.seo__col p { font-size: 16px; line-height: 1.55; color: var(--grey-2); }
+
+/* ---------- Blogs ---------- */
+.blogs { background: #fff; padding: calc(120px + var(--sec)) 0; }
+.blogs__head { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.posts { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.post { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.post img { width: 100%; aspect-ratio: 405.33 / 280.23; object-fit: cover; border-radius: 20px; }
+.post h3 { font: 600 22px/30px var(--body); color: var(--ink); }
+.post h3 a::after { content: ""; position: absolute; inset: 0; }
+.post:hover h3 a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.post:hover .text-link { color: var(--orange); }
+.post p { font-size: 16px; line-height: 24px; color: var(--grey-2); }
+
+/* ---------- Final CTA ---------- */
+.cta {
+  background: linear-gradient(180deg, #FFF8F5 0%, #FFD5C8 100%);
+  padding: calc(120px + var(--sec)) var(--pad) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  overflow: hidden;
+}
+.cta__title { font: 300 64px/1.06 var(--display); letter-spacing: -0.015em; color: var(--navy); }
+/* The final CTA's wordmark sits flush on the footer, so the footer takes the full extra 80px */
+.footer { padding-top: calc(96px + var(--sec) * 2); }
+.cta__title span, .cta__sub span { display: block; }
+.cta__sub { font-size: 18px; line-height: 1.55; color: #575C6B; }
+.cta .btn-row { padding-top: 12px; }
+.cta__wordmark { position: relative; width: min(1280px, 100%); aspect-ratio: 1280 / 300; overflow: hidden; }
+.cta__wordmark img { position: absolute; left: 3.90625%; top: 12.27%; width: 92.1875%; max-width: none; }
+/* One glint of light runs across the wordmark, like light catching polished gold,
+   the first time it scrolls into view (script.js adds .is-lit). */
+.cta__wordmark::after {
+  content: "";
+  position: absolute;
+  left: 3.90625%;
+  top: 12.27%;
+  width: 92.1875%;
+  aspect-ratio: 1180 / 264;
+  -webkit-mask: url("assets/svg/cta-wordmark-mask.svg") center / 100% 100% no-repeat;
+  mask: url("assets/svg/cta-wordmark-mask.svg") center / 100% 100% no-repeat;
+  /* 300% wide so the band starts and ends fully outside the word (no tint left behind) */
+  background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes glint {
+  from { opacity: 1; background-position: 100% 0; }
+  to   { opacity: 1; background-position: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* an even sweep (not ease-out) so the light visibly travels across the whole word */
+  .cta__wordmark.is-lit::after { animation: glint 1.2s cubic-bezier(.45, 0, .25, 1) .15s both; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1300px) {
+  .strip__row { gap: 64px; }
+  .strip__row > img { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 667 / 537; }
+  .strip__head h2 { width: auto; flex-shrink: 1; }
+}
+
+@media (max-width: 1100px) {
+  .hero { height: auto; }
+  .hero__title { font-size: clamp(44px, 7vw, 80px); }
+  .hero__sub span { display: inline; }
+  .hero__visual { height: auto; aspect-ratio: 1210 / 544; }
+
+  .why__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .why__img { grid-column: 1 / -1; order: -1; justify-self: center; width: 100%; max-width: 432px; height: auto; aspect-ratio: 432 / 541; }
+
+  .banner h2 { width: auto; font-size: clamp(36px, 5vw, 60px); line-height: 1.1; }
+  .banner__copy { left: 0; right: 0; }
+
+  .strip__head { height: auto; margin-bottom: 56px; }
+  .strip__row { flex-direction: column; align-items: stretch; gap: 48px; }
+  .strip__list { width: auto; height: auto; gap: 32px; }
+
+  .reader__top { flex-direction: column; align-items: stretch; gap: 56px; }
+  .reader__copy { width: auto; }
+  .reader__photo { flex: none; height: auto; aspect-ratio: 680 / 480; }
+  .reader__photo img { height: 100%; width: auto; }
+  .specs { grid-template-columns: repeat(2, 1fr); }
+
+  .seo__head { flex-direction: column; align-items: flex-start; }
+  .seo__head h2, .seo__head p { width: auto; }
+  .seo__cols, .posts { grid-template-columns: 1fr 1fr; }
+
+  .cta__title { font-size: clamp(40px, 6vw, 64px); }
+}
+
+@media (max-width: 720px) {
+  .hero__copy, .hero__visual { margin-top: 48px; }
+  .hero__sub { font-size: 17px; }
+
+  .why, .modules, .reader, .seo, .blogs { padding: calc(80px + var(--sec)) 0; }
+  .why { padding-top: calc(80px + var(--sec) * 2); }
+  .modules { padding-bottom: calc(80px + var(--sec) * 2); }
+  .strip { padding: calc(80px + var(--sec) * 2) var(--pad) calc(80px + var(--sec)); }
+  .cta { padding-top: calc(80px + var(--sec)); }
+  .footer { padding-top: calc(64px + var(--sec) * 2); }
+  .h-display, .modules__title { font-size: 36px; line-height: 1.12; letter-spacing: -0.8px; }
+  .reader h2 { font-size: 40px; }
+
+  .why__grid, .seo__cols, .posts, .specs { grid-template-columns: 1fr; }
+  .why__col { gap: 48px; }
+  .tabs { align-self: stretch; }
+
+  .banner { height: auto; }
+  .banner__inner { height: auto; padding: 140px 0 80px; }
+  .banner__copy { position: static; }
+  .banner__sparkle { display: none; }
+
+  .blogs__head { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* ---------- Section interactions (home) ---------- */
+/* The diamond artwork behind the hero sinks a little slower than the page */
+@keyframes hero-sink { to { translate: 0 160px; } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__bg { animation: hero-sink linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+  }
+}
+.feature__num { transition: background-color .25s, color .25s; }
+.icon-box { transition: background-color .25s, scale .35s var(--ease-out); }
+.spec { transition: border-color .25s, background-color .25s; }
+.spec strong { transition: color .25s; }
+@media (hover: hover) {
+  /* Pointing at a feature, list item or spec tile lights its marker */
+  .feature:hover .feature__num { background: var(--orange); color: #fff; }
+  .strip__list li:hover .icon-box { background: #FFCDBE; }
+  .spec:hover { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .07); }
+  .spec:hover strong { color: var(--coral-soft); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .strip__list li:hover .icon-box { scale: 1.08; }
+}
