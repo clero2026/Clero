@@ -247,10 +247,10 @@
   .compare__table td { padding: 0 20px; }
 
   .flow { padding: calc(96px + var(--sec)) 0 calc(112px + var(--sec)); }
-  .flow__steps { margin-top: 72px; padding-inline: var(--pad); gap: 20px; }
+  .flow__steps { margin-top: 72px; gap: 20px; }
   .flow__steps::before {
-    left: calc(var(--pad) + (100% - 2 * var(--pad) - 60px) / 8);
-    right: calc(var(--pad) + (100% - 2 * var(--pad) - 60px) / 8);
+    left: calc((100% - 60px) / 8);
+    right: calc((100% - 60px) / 8);
   }
 
   .reasons { padding: calc(96px + var(--sec)) 0; }

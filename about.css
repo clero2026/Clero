@@ -21,7 +21,7 @@
 .ab-hero__copy {
   width: 708px;
   max-width: 100%;
-  margin-left: -30px; /* Figma puts the copy at x 50, 30px left of the 80px page margin */
+  /* lines up with the 1200px content edge like every other section */
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -42,7 +42,7 @@
 /* Side by side, the photo is exactly as tall as the text next to it: the frame stretches to the
    text column and the photo fills it (cropped, never distorted). */
 .story__inner { display: flex; align-items: stretch; gap: 64px; }
-.story__media { flex: 0 0 43.36%; position: relative; } /* 555px of the 1280px container */
+.story__media { flex: 0 0 43.36%; position: relative; } /* 520px of the 1200px container */
 .story__img {
   position: absolute;
   inset: 0;
@@ -144,7 +144,7 @@
 /* Orbit is free-positioned in Figma (1280 × 496); every item sits at its Figma centre in %. */
 .orbit {
   position: relative;
-  width: min(1280px, 100%);
+  width: min(1200px, 100%);
   margin-inline: auto;
   aspect-ratio: 1280 / 496;
 }
@@ -285,7 +285,7 @@
 }
 .promise__cols {
   margin-top: 53px;
-  max-width: 1251px;
+  max-width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -303,7 +303,7 @@
 /* ---------- FAQ (1413:2257) – every answer is visible in the design ---------- */
 .faq { padding: calc(120px + var(--sec)) 0; background: var(--bg-cool); }
 .faq__inner { display: flex; align-items: flex-start; gap: 80px; }
-.faq__intro { flex: 0 0 34.375%; } /* 440px of the 1280px container */
+.faq__intro { flex: 0 0 34.375%; } /* 412px of the 1200px container */
 .faq__intro h2 {
   margin-top: 20px;
   font: 300 clamp(34px, 3.34vw, 48px)/1.1 var(--display);
