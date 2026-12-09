@@ -1,0 +1,161 @@
+/* Clero website – legal pages (privacy-policy.html, terms-and-conditions.html).
+   Figma: "Clero – Privacy Policy – Desktop" 1481:1515 and "Clero – Terms & Conditions – Desktop" 1487:1460.
+   Shared tokens, nav, CTA band and footer come from base.css. */
+
+.legal {
+  --orange-text: #C93E1A; /* the brand orange, deepened so small labels read at AA on white (as on blog articles) */
+  background: #fff;
+}
+
+/* ---------- Head: eyebrow, title, lead, "Last updated" tag, then a full-width rule ---------- */
+.legal-head { padding-top: 112px; }
+.legal-head__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 760px;
+}
+.legal-head .eyebrow { color: var(--orange-text); }
+.legal-title {
+  font: 300 72px/78px var(--display);
+  letter-spacing: -1.8px;
+  color: var(--ink);
+}
+.legal-lead { font-size: 20px; line-height: 32px; color: var(--grey-2); }
+.legal-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-cool);
+  font: 500 14px/20px var(--body);
+  color: var(--grey-2);
+}
+.legal-updated::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.legal-head::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 56px;
+  background: var(--line);
+}
+
+/* ---------- Body: numbered sections split by thin rules ---------- */
+.legal-body { padding: 64px 0 calc(104px + var(--sec)); }
+.legal-body__col { max-width: 1049px; }
+
+.legal-sec {
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 28px;
+  color: #3A3D4D;
+}
+.legal-sec + .legal-sec { padding-top: 40px; }
+.legal-sec > * + * { margin-top: 14px; }
+.legal-sec > h2 + * { margin-top: 20px; }
+
+.legal-sec > h2 {
+  font: 300 32px/40px var(--display);
+  letter-spacing: -0.6px;
+  color: var(--ink);
+}
+.legal-num {
+  margin-right: 16px;
+  font: 600 15px/40px var(--mono);
+  letter-spacing: 0;
+  color: var(--orange-text);
+}
+
+/* Lists: coral dots, like the blog articles */
+.legal-sec ul { display: flex; flex-direction: column; gap: 4px; }
+.legal-sec li { position: relative; padding-left: 26px; }
+.legal-sec li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+/* Privacy 01: the three kinds of information, as cards */
+.legal-sec > .legal-cards { margin-top: 20px; }
+.legal-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.legal-card { padding: 24px; border-radius: 20px; background: var(--bg-cool); }
+.legal-card h3 { font: 600 17px/24px var(--body); color: var(--ink); }
+.legal-card ul { margin-top: 12px; font-size: 15px; line-height: 23px; }
+.legal-card li::before { top: 9px; }
+
+/* The one-line promise in a peach band */
+.legal-sec > .legal-callout { margin-top: 20px; }
+.legal-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 28px;
+  border-radius: 16px;
+  background: var(--peach);
+  font: 500 18px/28px var(--body);
+  color: var(--ink);
+}
+.legal-callout::before {
+  content: "";
+  flex-shrink: 0;
+  margin-top: 10px; /* centred on the first line */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* The page being read is marked in the footer's legal links */
+.footer__bottom a[aria-current="page"] { color: var(--coral-soft); }
+
+/* ---------- Page-top intro: the head arrives line by line, like the blog articles ---------- */
+.legal-head__copy > * { animation: intro-fade .6s ease-out var(--in, 0s) both; }
+.legal-head__copy > :nth-child(2) { --in: .08s; }
+.legal-head__copy > :nth-child(3) { --in: .2s; }
+.legal-head__copy > :nth-child(4) { --in: .32s; }
+@media (prefers-reduced-motion: no-preference) {
+  .legal-head__copy > * { animation: intro .9s var(--ease-out) var(--in, 0s) both; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .legal-head { padding-top: 88px; }
+  .legal-title { font-size: 56px; line-height: 62px; letter-spacing: -1.2px; }
+}
+
+@media (max-width: 900px) {
+  .legal-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .legal-head { padding-top: 48px; }
+  .legal-head__copy { gap: 18px; }
+  .legal-title { font-size: clamp(36px, 10vw, 44px); line-height: 1.12; letter-spacing: -0.8px; }
+  .legal-lead { font-size: 17px; line-height: 28px; }
+  .legal-head::after { margin-top: 40px; }
+
+  .legal-body { padding: 40px 0 calc(64px + var(--sec)); }
+  .legal-sec { padding-bottom: 32px; font-size: 16px; line-height: 26px; }
+  .legal-sec + .legal-sec { padding-top: 32px; }
+  .legal-sec > h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.4px; }
+  .legal-sec > h2 + * { margin-top: 16px; }
+  .legal-num { margin-right: 12px; font-size: 13px; line-height: 30px; }
+  .legal-sec li::before { top: 10px; }
+  .legal-card { padding: 20px; border-radius: 16px; }
+  .legal-callout { padding: 18px 20px; font-size: 16px; line-height: 24px; }
+  .legal-callout::before { margin-top: 8px; }
+}
