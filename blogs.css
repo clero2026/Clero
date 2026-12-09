@@ -93,6 +93,7 @@
   object-fit: cover;
   border-radius: 20px;
 }
+.post img.is-screen { object-position: left top; border: 1px solid var(--line); } /* app screenshots: keep the left edge (the menu) and a hairline so white meets white cleanly */
 .post h3 { font: 600 22px/30px var(--body); color: var(--ink); }
 .post__text { font-size: 16px; line-height: 24px; color: var(--grey-2); }
 

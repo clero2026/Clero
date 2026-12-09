@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clero Blog – Guides on jewellery billing, GST, RFID and inventory</title>
-  <meta name="description" content="Guides for Indian jewellers: choosing jewellery billing software, GST on jewellery bills, sending bills on WhatsApp, RFID stock audits, RFID or barcode tags and running several shops from one phone.">
+  <title>Clero Blog – Simple guides on RFID, barcodes, stock and billing for jewellers</title>
+  <meta name="description" content="Simple guides for Indian jewellers: what RFID and barcodes are, why RFID matters, choosing between them, tracking stock to the gram, weekly reports, branded bills and switching from paper registers to Clero.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
@@ -39,13 +39,13 @@
     <!-- ============ FEATURED ARTICLE ============ -->
     <section class="featured" aria-label="Featured article">
       <article class="container featured__inner">
-        <span class="featured__media"><img class="featured__img" src="assets/blogs/featured-billing-guide.jpg" width="720" height="470" fetchpriority="high"
-             alt="Emerald necklace and earrings displayed on a sand-textured surface"></span>
+        <span class="featured__media"><img class="featured__img" src="assets/blogs/blog-why-rfid-ring.jpg" width="720" height="470" fetchpriority="high"
+             alt="Handheld RFID reader picking up the RFID tag on a diamond ring displayed on a shop counter"></span>
         <div class="featured__text">
-          <p class="eyebrow eyebrow--soft">Featured · Billing · 8 min read</p>
-          <h2 class="featured__title"><a href="#">Jewellery billing software: a complete guide for Indian jewellers</a></h2>
-          <p class="featured__lead">What a good billing system should do for your shop: live gold rates, making charges, GST, old gold exchange, hallmark (HUID) details and bills on WhatsApp. Plus the questions to ask before you choose one.</p>
-          <span class="text-link" aria-hidden="true">Read the full guide&nbsp; <span class="arr" aria-hidden="true">→</span></span>
+          <p class="eyebrow eyebrow--soft">Featured · RFID &amp; barcode · 3 min read</p>
+          <h2 class="featured__title"><a href="blog/why-rfid-is-important.html">Why RFID is important for jewellery shops</a></h2>
+          <p class="featured__lead">Counting stock by hand takes hours, and a missing piece is often found days later. RFID lets your staff count a whole counter in minutes and know the same day if something is missing.</p>
+          <span class="text-link" aria-hidden="true">Read the article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </article>
     </section>
@@ -57,10 +57,9 @@
           <h2 class="h-display latest__title" id="latest-title">Latest articles</h2>
           <div class="chips" role="group" aria-label="Filter articles by topic" data-filter-group>
             <button class="chip" type="button" data-filter="all" aria-pressed="true">All articles</button>
-            <button class="chip" type="button" data-filter="billing" aria-pressed="false">Billing &amp; GST</button>
-            <button class="chip" type="button" data-filter="rfid" aria-pressed="false">RFID</button>
+            <button class="chip" type="button" data-filter="rfid" aria-pressed="false">RFID &amp; barcode</button>
             <button class="chip" type="button" data-filter="inventory" aria-pressed="false">Inventory</button>
-            <button class="chip" type="button" data-filter="multi-shop" aria-pressed="false">Multi-shop</button>
+            <button class="chip" type="button" data-filter="billing" aria-pressed="false">Billing &amp; GST</button>
             <button class="chip" type="button" data-filter="guides" aria-pressed="false">Guides</button>
           </div>
         </div>
@@ -68,71 +67,87 @@
         <p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>
 
         <ul class="posts" id="posts">
+          <li data-topics="rfid guides">
+            <article class="post">
+              <span class="post__media"><img src="assets/blogs/blog-what-is-rfid.jpg" width="405" height="280" loading="lazy"
+                   alt="Handheld RFID reader picking up the tags on gold pendants laid out on a counter tray"></span>
+              <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
+              <h3><a href="blog/what-is-rfid.html">What is RFID? A simple guide for jewellers</a></h3>
+              <p class="post__text">A small tag that a reader picks up by radio, so you can check pieces without pointing a scanner at each one. Here is how it works in a jewellery shop.</p>
+              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
+            </article>
+          </li>
+          <li data-topics="rfid inventory">
+            <article class="post">
+              <span class="post__media"><img src="assets/blogs/blog-what-is-a-barcode-card.jpg" width="405" height="280" loading="lazy"
+                   alt="Staff scanning the barcode tag on a gold bangle while the billing screen shows its weight and purity"></span>
+              <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
+              <h3><a href="blog/what-is-a-barcode.html">What is a barcode, and how does a jewellery shop use it?</a></h3>
+              <p class="post__text">Printed tags you scan at the counter, so weight, purity and price come up on the bill without anyone typing them.</p>
+              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
+            </article>
+          </li>
+          <li data-topics="rfid inventory">
+            <article class="post">
+              <span class="post__media"><img src="assets/blogs/blog-rfid-vs-barcode-chart.jpg" width="405" height="280" loading="lazy"
+                   alt="RFID vs barcode chart. Cost: RFID has a higher upfront cost for tags, readers and setup; barcode costs less with cheap labels and scanners. Speed: RFID is very fast and reads many items at once without line of sight; barcode is slower, one item at a time, and needs line of sight. Shop size: RFID suits medium to large or multi-location shops with more stock; barcode suits small shops or those starting out with a smaller range"></span>
+              <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
+              <h3><a href="blog/rfid-or-barcode.html">RFID or barcode: which is right for your shop?</a></h3>
+              <p class="post__text">Barcodes are scanned one piece at a time; RFID reads many at once. Compare cost, speed and shop size, then use a simple checklist to choose.</p>
+              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
+            </article>
+          </li>
+          <li data-topics="rfid inventory">
+            <article class="post">
+              <span class="post__media"><img src="assets/blogs/blog-shop-problems-card.jpg" width="405" height="280" loading="lazy"
+                   alt="Jeweller leaning over his display counter, working through paperwork"></span>
+              <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 2 min read</p>
+              <h3><a href="blog/5-problems-rfid-solves.html">5 everyday shop problems RFID solves</a></h3>
+              <p class="post__text">The slow daily count, a piece gone missing, a wrong weight on a tag, a crowded billing counter and checking stock across branches.</p>
+              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
+            </article>
+          </li>
+          <li data-topics="guides">
+            <article class="post">
+              <span class="post__media"><img src="assets/blogs/blog-paper-register-card.jpg" width="405" height="280" loading="lazy"
+                   alt="Hand writing figures in a register while the other hand works a calculator"></span>
+              <p class="eyebrow eyebrow--soft">Guides · 3 min read</p>
+              <h3><a href="blog/paper-registers-to-clero.html">From paper registers to Clero: switching in days, not months</a></h3>
+              <p class="post__text">Still on registers or Excel? What you need, how your stock and customer list move across, and what your first week with Clero looks like.</p>
+              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
+            </article>
+          </li>
+          <li data-topics="guides billing inventory">
+            <article class="post">
+              <span class="post__media"><img src="assets/blogs/blog-weekly-reports-card.jpg" width="405" height="280" loading="lazy"
+                   alt="Tablet showing a bar chart of monthly figures next to a notepad"></span>
+              <p class="eyebrow eyebrow--soft">Guides · 3 min read</p>
+              <h3><a href="blog/4-weekly-reports.html">4 reports every jeweller should check every week</a></h3>
+              <p class="post__text">Stock, sales, GST and pending payments: a 15-minute weekly habit that shows where your shop really stands.</p>
+              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
+            </article>
+          </li>
+          <li data-topics="inventory">
+            <article class="post">
+              <span class="post__media"><img src="assets/blogs/blog-weighing-scale-card.jpg" width="405" height="280" loading="lazy"
+                   alt="Brass balance scale with two weighing pans on a wooden shelf"></span>
+              <p class="eyebrow eyebrow--soft">Inventory · 3 min read</p>
+              <h3><a href="blog/tracked-to-the-gram.html">Every piece tracked to the gram: why it matters</a></h3>
+              <p class="post__text">Small weight differences add up to real losses. How Clero keeps each piece’s weight and purity right from stock entry to the final bill.</p>
+              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
+            </article>
+          </li>
           <li data-topics="billing">
             <article class="post">
-              <span class="post__media"><img src="assets/blogs/blog-whatsapp-bills.png" width="405" height="280" loading="lazy"
-                   alt="Jewellery bill shared as a PDF on WhatsApp next to the printed invoice"></span>
-              <p class="eyebrow eyebrow--soft">Billing · 3 min read</p>
-              <h3><a href="#">Send jewellery bills on WhatsApp in one tap</a></h3>
-              <p class="post__text">Why customers prefer a PDF bill on WhatsApp, and how to send one from the counter without printing or typing a number twice.</p>
-              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
-            </article>
-          </li>
-          <li data-topics="multi-shop">
-            <article class="post">
-              <span class="post__media"><img src="assets/blogs/blog-multi-shop.jpg" width="405" height="280" loading="lazy"
-                   alt="Jeweller checking stock ageing across shops on the Clero mobile app"></span>
-              <p class="eyebrow eyebrow--soft">Multi-shop · 4 min read</p>
-              <h3><a href="#">Running 3–4 jewellery shops from one phone</a></h3>
-              <p class="post__text">See every shop’s sales, stock and cash in one place, give staff the right access, and stop calling each counter for updates.</p>
-              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
-            </article>
-          </li>
-          <li data-topics="billing">
-            <article class="post">
-              <span class="post__media"><img src="assets/blogs/blog-gst-bills.png" width="405" height="280" loading="lazy"
-                   alt="Jewellery invoice showing GST on metal value and making charges"></span>
-              <p class="eyebrow eyebrow--soft">Billing &amp; GST · 5 min read</p>
-              <h3><a href="#">GST on jewellery bills, explained simply</a></h3>
-              <p class="post__text">How GST is worked out on metal value and making charges, and how to keep every bill ready for your accountant at month end.</p>
-              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
-            </article>
-          </li>
-          <li data-topics="rfid">
-            <article class="post">
-              <span class="post__media"><img src="assets/img/blog-rfid-audits.jpg" width="405" height="280" loading="lazy"
-                   alt="Jewellery rings with RFID tags being read for stock audit"></span>
-              <p class="eyebrow eyebrow--soft">RFID · 5 min read</p>
-              <h3><a href="#">How a handheld RFID reader speeds up jewellery stock audits</a></h3>
-              <p class="post__text">Why 13.56 MHz HF RFID suits small jewellery tags, and how a Bluetooth reader lets your staff count a full tray from a phone.</p>
-              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
-            </article>
-          </li>
-          <li data-topics="inventory rfid">
-            <article class="post">
-              <span class="post__media"><img src="assets/img/blog-rfid-vs-barcode.jpg" width="405" height="280" loading="lazy"
-                   alt="Jeweller scanning jewellery stock with a scanner next to Clero on a laptop"></span>
-              <p class="eyebrow eyebrow--soft">Inventory · 6 min read</p>
-              <h3><a href="#">RFID or barcode tags: which is right for your jewellery shop?</a></h3>
-              <p class="post__text">Barcodes are scanned one piece at a time; RFID reads many at once. How to choose for your counter, your locker and your daily stock check.</p>
-              <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
-            </article>
-          </li>
-          <li data-topics="guides rfid">
-            <article class="post">
-              <span class="post__media"><img src="assets/img/blog-tag-standards.jpg" width="405" height="280" loading="lazy"
-                   alt="Jewellery retailer checking RFID stock in Clero on a laptop"></span>
-              <p class="eyebrow eyebrow--soft">Guides · 4 min read</p>
-              <h3><a href="#">ISO 15693, ISO 14443 and NFC: RFID tag standards explained for jewellers</a></h3>
-              <p class="post__text">What the standards printed on an RFID tag mean, and what to check before you buy tags and a reader for your stock.</p>
+              <span class="post__media"><img src="assets/blogs/blog-branded-invoice-card.jpg" width="405" height="280" loading="lazy"
+                   alt="Printed jewellery invoice with the shop’s logo, bill number, weight, purity and GST, next to a gold necklace set in a tray"></span>
+              <p class="eyebrow eyebrow--soft">Billing &amp; GST · 3 min read</p>
+              <h3><a href="blog/your-brand-on-every-bill.html">Your shop’s name on every bill: how small details build trust</a></h3>
+              <p class="post__text">What customers notice on a jewellery bill, and how Clero puts your logo and a clear breakdown on every bill, printed or on WhatsApp.</p>
               <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
             </article>
           </li>
         </ul>
-
-        <div class="latest__more">
-          <a class="btn btn--outline" href="#">Load more articles</a>
-        </div>
       </div>
     </section>
   </main>
@@ -180,7 +195,6 @@
         <ul>
           <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="#">Refund Policy</a></li>
         </ul>
       </div>
     </div>

@@ -1,0 +1,179 @@
+/* Clero website – blog article pages (blog/*.html).
+   Shared tokens, nav, CTA band and footer come from base.css; the "Keep reading" cards reuse blogs.css. */
+
+/* The Blogs nav link stays marked while reading an article */
+.nav__links a[aria-current="true"] { color: var(--coral); }
+.nav__links a[aria-current="true"]::after { opacity: 1; }
+
+/* ---------- Article head ---------- */
+.art {
+  --orange-text: #C93E1A; /* the brand orange, deepened so small labels read at AA (5:1 on white, 4.5:1 on peach) */
+  background: #fff;
+  padding: 96px 0 calc(72px + var(--sec));
+}
+.art-head,
+.art-body { width: min(720px, calc(100% - 2 * var(--pad))); margin-inline: auto; }
+.art-head { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+
+.art-back {
+  margin-bottom: 12px;
+  font: 600 15px/20px var(--body);
+  color: var(--grey-2);
+  transition: color .2s;
+}
+.art-back:hover { color: var(--orange-text); }
+
+.art-title {
+  font: 300 52px/1.1 var(--display);
+  letter-spacing: -1.2px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.art-lead { font-size: 20px; line-height: 32px; color: var(--grey-2); }
+
+.art-cover {
+  width: min(960px, calc(100% - 2 * var(--pad)));
+  margin: 56px auto 0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.art-cover img { width: 100%; aspect-ratio: 811 / 560; object-fit: cover; }
+
+/* App screenshots are cropped from their left edge, where the menu is (cards: blogs.css) */
+.art-cover img.is-screen { object-position: left top; border: 1px solid var(--line); border-radius: inherit; }
+
+/* ---------- Article body ---------- */
+.art-body {
+  margin-top: 64px;
+  font-size: 18px;
+  line-height: 30px;
+  color: #3A3D4D;
+}
+.art-body > * + * { margin-top: 20px; }
+.art-body > h2 {
+  margin-top: 56px;
+  font: 300 32px/40px var(--display);
+  letter-spacing: -0.6px;
+  color: var(--ink);
+}
+.art-body > h3 {
+  margin-top: 32px;
+  font: 600 20px/28px var(--body);
+  color: var(--ink);
+}
+.art-body > h2 + *,
+.art-body > h3 + * { margin-top: 12px; }
+.art-body strong { font-weight: 600; color: var(--ink); }
+
+.art-body a {
+  color: var(--ink);
+  text-decoration: underline 1.5px rgba(253, 101, 64, .45);
+  text-underline-offset: 4px;
+  transition: color .2s, text-decoration-color .2s;
+}
+.art-body a:hover { color: var(--orange-text); text-decoration-color: currentColor; }
+
+/* Lists: coral dots, and numbered steps in the mono eyebrow face */
+.art-body ul,
+.art-body ol { display: flex; flex-direction: column; gap: 12px; }
+.art-body li { position: relative; padding-left: 28px; }
+.art-body ul > li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.art-body ol { counter-reset: step; }
+.art-body ol > li { counter-increment: step; padding-left: 40px; }
+.art-body ol > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 600 14px/30px var(--mono);
+  color: var(--orange-text);
+}
+
+/* Figures: app screenshots and product shots sit in a thin frame (product photos are on white) */
+.art-body > .art-fig { margin-block: 40px; }
+.art-fig img { width: 100%; border: 1px solid var(--line); border-radius: 16px; }
+.art-fig figcaption { margin-top: 12px; font-size: 14px; line-height: 22px; color: var(--grey); }
+.art-fig__frame { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.art-fig--product img { width: 200px; margin-inline: auto; border: 0; border-radius: 0; }
+
+/* Comparison table */
+.art-body > .art-table-wrap { margin-top: 32px; }
+.art-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+.art-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; line-height: 24px; }
+.art-table th,
+.art-table td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.art-table thead th {
+  background: var(--bg-cool);
+  font: 600 13px/18px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--grey-2);
+}
+.art-table tbody th { width: 28%; font-weight: 600; color: var(--ink); }
+.art-table tr:last-child > * { border-bottom: 0; }
+
+/* "In short" summary at the end of each article */
+.art-body > .art-note { margin-top: 56px; }
+.art-note { padding: 28px 32px; border-radius: 20px; background: var(--peach); }
+.art-note__title {
+  font: 600 14px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+.art-note ul { margin-top: 16px; }
+.art-note li { color: var(--ink); }
+.art-note ul > li::before { background: var(--orange); }
+
+/* ---------- Keep reading ---------- */
+.related { background: var(--bg-soft); padding: calc(80px + var(--sec)) 0; }
+.related__inner { display: flex; flex-direction: column; gap: 48px; }
+.related__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+
+/* ---------- Page-top intro: the head and cover arrive line by line, like the Blogs page ---------- */
+.art-head > *, .art-cover { animation: intro-fade .6s ease-out var(--in, 0s) both; }
+.art-head > :nth-child(3) { --in: .08s; }
+.art-head > :nth-child(4) { --in: .2s; }
+.art-cover { --in: .32s; }
+@media (prefers-reduced-motion: no-preference) {
+  .art-head > *, .art-cover { animation: intro .9s var(--ease-out) var(--in, 0s) both; }
+  .nav__links a[aria-current="true"]::after { transform: scaleX(1); }
+  /* the back arrow points left, so it nudges left */
+  .art-back:hover .arr, .art-back:focus-visible .arr { transform: translateX(-4px); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .art { padding-top: 72px; }
+  .art-title { font-size: 44px; letter-spacing: -1px; }
+}
+
+@media (max-width: 720px) {
+  .art { padding-top: 40px; }
+  .art-head { gap: 16px; }
+  .art-back { margin-bottom: 8px; }
+  .art-title { font-size: clamp(32px, 8.5vw, 40px); line-height: 1.13; letter-spacing: -0.6px; }
+  .art-lead { font-size: 17px; line-height: 28px; }
+  .art-cover { margin-top: 36px; border-radius: 18px; }
+  .art-body { margin-top: 44px; font-size: 17px; line-height: 28px; }
+  .art-body > h2 { margin-top: 44px; font-size: 26px; line-height: 32px; }
+  .art-body ul > li::before { top: 11px; }
+  .art-body ol > li::before { line-height: 28px; }
+  .art-fig__frame { padding: 24px; }
+  .art-note { padding: 22px 20px; }
+  .art-body > .art-note { margin-top: 44px; }
+
+  .related { padding: calc(64px + var(--sec)) 0; }
+  .related__inner { gap: 36px; }
+  .related__head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .related__head .h-display { font-size: 36px; line-height: 1.12; letter-spacing: -0.8px; }
+}
