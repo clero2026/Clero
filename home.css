@@ -273,7 +273,10 @@
 }
 .reader__photo img { width: 318px; height: 400px; object-fit: contain; }
 
-.specs { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+/* Five spec cards: three across the top, the last two share the second row evenly. */
+.specs { margin-top: 64px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.spec { grid-column: span 2; }
+.spec:nth-child(n+4) { grid-column: span 3; }
 .spec {
   display: flex;
   flex-direction: column;
@@ -380,6 +383,8 @@
   .reader__photo { flex: none; height: auto; aspect-ratio: 680 / 480; }
   .reader__photo img { height: 100%; width: auto; }
   .specs { grid-template-columns: repeat(2, 1fr); }
+  .spec, .spec:nth-child(n+4) { grid-column: auto; }
+  .spec:last-child { grid-column: 1 / -1; }
 
   .seo__head { flex-direction: column; align-items: flex-start; }
   .seo__head h2, .seo__head p { width: auto; }
