@@ -132,3 +132,30 @@
     });
   });
 })();
+
+// Shared on every page: email links. On a computer, a mailto: link only works if the PC has an
+// email app set up, which many people don't (their mail lives in Gmail in the browser). So on
+// mouse-driven screens a plain click opens a Gmail "new message" window in a new tab instead, with
+// the same To, subject and body. Phones and tablets keep the normal mailto: (their mail app opens).
+// Ctrl/Cmd/Shift/middle clicks are left alone.
+(function () {
+  const desktop = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function gmailUrl(mailto) {
+    const [address, query = ''] = mailto.replace(/^mailto:/i, '').split('?');
+    const params = new URLSearchParams(query);
+    const out = new URLSearchParams({ view: 'cm', fs: '1', to: decodeURIComponent(address) });
+    if (params.get('subject')) out.set('su', params.get('subject'));
+    if (params.get('body')) out.set('body', params.get('body'));
+    return `https://mail.google.com/mail/?${out.toString()}`;
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!desktop.matches || e.defaultPrevented) return;
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest && e.target.closest('a[href^="mailto:" i]');
+    if (!link) return;
+    e.preventDefault();
+    window.open(gmailUrl(link.getAttribute('href')), '_blank', 'noopener');
+  });
+})();

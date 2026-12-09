@@ -1,8 +1,6 @@
 /* Clero – Contact & Book a demo page (Figma "Clero – Contact & Book a demo", node 1436:3542).
    Shared tokens, nav, buttons and footer come from base.css. */
 
-/* The calendar uses Roboto Mono 400 / 500 / 700, loaded by this page's font link in contact.html. */
-
 :root {
   --c-field-line: #DCDFE6;
   --c-muted: #9AA0AC;
@@ -143,7 +141,7 @@ a.c-card:focus-visible { border-radius: 16px; }
 /* Form */
 .booking__form { display: flex; flex-direction: column; gap: 24px; }
 .booking__form[hidden], .booking__done[hidden] { display: none; }
-.booking__group, .cal__days, .times { min-width: 0; margin: 0; padding: 0; border: 0; }
+.booking__group { min-width: 0; margin: 0; padding: 0; border: 0; }
 .booking__legend {
   float: left; /* lets the legend sit in normal flow so the margin below it applies */
   width: 100%;
@@ -202,110 +200,24 @@ a.c-card:focus-visible { border-radius: 16px; }
 
 .booking__divider { width: 100%; height: 1px; margin: 0; border: 0; background: var(--line); }
 
-/* Date & time (1436:3960) */
-.picker { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
-.cal {
-  flex: 0 0 330px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px;
-  background: #FBFBFD;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-}
-.cal__head { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
-.cal__month { font-weight: 600; font-size: 16px; line-height: 28px; color: var(--ink); }
-.cal__nav { display: flex; gap: 4px; }
-.cal__btn {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 28px;
-  padding: 0 0 2px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  font-size: 20px;
-  line-height: 20px;
-  color: var(--grey-2);
-  cursor: pointer;
-  transition: background-color .2s, color .2s;
-}
-.cal__btn:hover:not(:disabled) { background: #EEF0F4; color: var(--ink); }
-.cal__btn:disabled { color: #CDD1D8; cursor: default; }
-.cal__btn:focus-visible { border-radius: 8px; }
-.cal__days { display: flex; flex-direction: column; gap: 14px; }
-.cal__weekdays,
-.cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
-.cal__weekdays {
-  font: 500 14px/20px var(--mono);
-  letter-spacing: 0.04em;
-  color: var(--c-muted);
-}
-.cal__grid { grid-auto-rows: 38px; align-items: center; }
-.cal__day { position: relative; display: grid; font: 400 14px/1 var(--mono); color: var(--ink); }
-.cal__num {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  transition: background-color .15s, color .15s;
-}
-label.cal__day { cursor: pointer; }
-.cal__day.is-outside,
-.cal__day.is-disabled { color: var(--c-faint); cursor: default; }
-.cal__day.is-outside { width: 32px; height: 32px; place-items: center; }
-label.cal__day:not(.is-disabled):hover .cal__num { background: var(--c-tint); }
-.cal__day input:checked + .cal__num { background: var(--orange); color: #fff; font-weight: 700; }
-.cal__day input:focus-visible + .cal__num { outline: 2px solid var(--coral); outline-offset: 2px; }
-.cal__noscript { font-size: 14px; line-height: 20px; color: var(--grey-2); }
-.cal .field__error { margin-top: -4px; }
-
-.times { flex: 1 1 220px; } /* drops under the calendar when the card is narrow */
-.times__title {
-  float: left;
-  width: 100%;
-  margin-bottom: 12px;
-  padding: 0;
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 28px;
-  color: var(--ink);
-}
-.times__grid { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
-.slot { position: relative; display: block; cursor: pointer; }
-.slot__box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 48px;
-  padding: 0 8px;
-  background: #fff;
-  border: 1px solid var(--c-field-line);
-  border-radius: 10px;
-  font-weight: 500;
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--navy);
-  white-space: nowrap;
-  transition: background-color .15s, border-color .15s, color .15s;
-}
-.slot:hover .slot__box { border-color: var(--coral-soft); }
-.slot input:checked + .slot__box { background: var(--orange); border-color: var(--orange); color: #fff; }
-.slot input:focus-visible + .slot__box { outline: 2px solid var(--coral); outline-offset: 2px; }
-.times .field__error { margin-top: 10px; }
-
 /* Summary (1436:3987) */
 .summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
 .summary__selected { display: flex; flex-direction: column; gap: 4px; }
 .summary__label { font-size: 14px; line-height: 20px; color: var(--grey-2); }
 .summary__value { font-weight: 600; font-size: 18px; line-height: 28px; color: var(--ink); }
-.summary__muted { font-weight: 400; color: var(--grey); }
 .booking__note { font-size: 14px; line-height: 20px; color: var(--grey-2); }
 .booking__note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; transition: color .2s; }
 .booking__note a:hover { color: var(--orange); }
+
+/* Sending: the button waits, and says why if it fails */
+.summary .btn:disabled { opacity: .72; cursor: progress; }
+.summary .btn:disabled:hover { background: var(--orange); }
+.booking__send-error { font-size: 14px; line-height: 20px; color: var(--c-error); }
+.booking__send-error[hidden] { display: none; }
+.booking__send-error a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Spam trap: off screen for people, still in the form for bots */
+.booking__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Inline confirmation (replaces the form after a valid submit) */
 .booking__done { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 8px; }
@@ -316,17 +228,9 @@ label.cal__day:not(.is-disabled):hover .cal__num { background: var(--c-tint); }
 }
 .booking__done-title:focus { outline: none; }
 .booking__done-title:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
-.booking__done-when {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 20px;
-  background: #F8F8FB;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
 .booking__done-text { font-size: 16px; line-height: 1.55; color: var(--grey); }
+.booking__done-text a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; transition: color .2s; }
+.booking__done-text a:hover { color: var(--orange); }
 .booking__edit {
   padding: 0;
   border: 0;
@@ -421,12 +325,6 @@ label.cal__day:not(.is-disabled):hover .cal__num { background: var(--c-tint); }
   .booking__fields { grid-template-columns: 1fr; }
   .field input, .field select { font-size: 16px; }
 
-  .picker { flex-direction: column; align-items: stretch; }
-  .cal, .times { flex: none; }
-  .cal { padding: 16px; }
-  .cal__grid { grid-auto-rows: 44px; }
-  .cal__num, .cal__day.is-outside { width: 38px; height: 38px; }
-
   .summary { flex-direction: column; align-items: stretch; }
   .summary .btn { width: 100%; }
   .booking__done-title { font-size: 30px; }
@@ -438,13 +336,10 @@ label.cal__day:not(.is-disabled):hover .cal__num { background: var(--c-tint); }
 
 /* ---------- Micro-interactions (shared keyframes live in base.css) ---------- */
 .stepper__dot { transition: background-color .3s, box-shadow .3s, color .3s; }
-.field__error:not([hidden]) { animation: fade-in .2s ease-out; }
+.field__error:not([hidden]), .booking__send-error:not([hidden]) { animation: fade-in .2s ease-out; }
 .booking__done:not([hidden]) { animation: fade-in .3s ease-out; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* A picked date or time pops into place */
-  .cal__day input:checked + .cal__num,
-  .slot input:checked + .slot__box { animation: pick .28s var(--ease-out); }
   /* The confirmation rises in, its tick a beat behind */
   .booking__done:not([hidden]) { animation: rise-in .5s var(--ease-out) both; }
   .booking__done:not([hidden]) .booking__done-icon { animation: pick .5s var(--ease-out) .12s both; }

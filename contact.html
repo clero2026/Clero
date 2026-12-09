@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Clero &amp; book a free demo – Jewellery software</title>
-  <meta name="description" content="Call, WhatsApp or write to the Clero team about billing, stock, RFID or moving your old data, or pick a time for a free demo of Clero on your own jewellery stock.">
+  <meta name="description" content="Call, WhatsApp or write to the Clero team about billing, stock, RFID or moving your old data, or send your details for a free demo of Clero on your own jewellery stock.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="contact.css">
   <link rel="icon" href="assets/img/clero-icon.png">
@@ -43,7 +43,7 @@
       <div class="container c-hero__inner">
         <div class="c-hero__copy">
           <h1 class="c-hero__title" id="c-hero-title">Talk to us or book <span>a free demo</span></h1>
-          <p class="c-hero__sub">Call, WhatsApp or write to us, or pick a time below and we'll show you. Clero on your own stock before you decide.</p>
+          <p class="c-hero__sub">Call, WhatsApp or write to us, or send your details below and we'll show you Clero on your own stock before you decide.</p>
         </div>
       </div>
     </section>
@@ -56,7 +56,7 @@
         <div class="c-info" id="contact">
           <p class="eyebrow">Get in touch</p>
           <h2 class="c-info__title" id="contact-title">Reach us the way you like</h2>
-          <p class="c-info__lead">Talk to the Clero team about billing, stock, RFID or moving your old data, or book a demo time on the right.</p>
+          <p class="c-info__lead">Talk to the Clero team about billing, stock, RFID or moving your old data, or send your details on the right to book a demo.</p>
 
           <ul class="c-cards">
             <li>
@@ -109,19 +109,15 @@
             </li>
             <li class="stepper__step" data-state="upcoming">
               <span class="stepper__dot" aria-hidden="true">2</span>
-              <span class="stepper__label">Pick a time<span class="visually-hidden stepper__status"></span></span>
-            </li>
-            <li class="stepper__step" data-state="upcoming">
-              <span class="stepper__dot" aria-hidden="true">3</span>
-              <span class="stepper__label">Confirm<span class="visually-hidden stepper__status"></span></span>
+              <span class="stepper__label">Send<span class="visually-hidden stepper__status"></span></span>
             </li>
           </ol>
 
           <!--
-            Backend / WhatsApp hook: there is no server yet, so contact.js only validates this form and
-            shows the confirmation below; nothing is sent anywhere. To take real bookings, send the form
-            data (name, shop, phone, city, shops, date, time) to a booking endpoint, or open
-            https://wa.me/919970811984?text=… with the booking summary, inside handleSuccess() in contact.js.
+            No server of our own: contact.js posts a valid form to Web3Forms, which emails it to
+            heyclero@gmail.com (the access key is at the top of contact.js). Until a key is set, Send
+            opens a new email with these details instead (mailto:; on computers site.js makes it a
+            Gmail tab). "bk-trap" is a spam trap: people never see it, bots fill it in.
           -->
           <form class="booking__form" id="booking-form" action="#book-demo" novalidate>
             <fieldset class="booking__group">
@@ -164,68 +160,34 @@
 
             <hr class="booking__divider">
 
-            <fieldset class="booking__group">
-              <legend class="booking__legend">Pick a date and time</legend>
-              <input type="hidden" name="date" id="bk-date">
-              <div class="picker">
-                <div class="cal">
-                  <div class="cal__head">
-                    <p class="cal__month" id="cal-month">Choose a date</p>
-                    <div class="cal__nav">
-                      <button class="cal__btn" id="cal-prev" type="button" aria-label="Previous month" disabled>‹</button>
-                      <button class="cal__btn" id="cal-next" type="button" aria-label="Next month" disabled>›</button>
-                    </div>
-                  </div>
-                  <fieldset class="cal__days">
-                    <legend class="visually-hidden">Date</legend>
-                    <div class="cal__weekdays" aria-hidden="true">
-                      <span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span>
-                    </div>
-                    <div class="cal__grid" id="cal-grid"></div>
-                    <noscript><p class="cal__noscript">Turn on JavaScript to pick a date, or call us on 99708 11984.</p></noscript>
-                  </fieldset>
-                  <p class="field__error" id="date-error" hidden></p>
-                </div>
-
-                <fieldset class="times">
-                  <legend class="times__title">Available times<span id="times-day"></span></legend>
-                  <div class="times__grid">
-                    <label class="slot"><input class="visually-hidden" type="radio" name="time" value="10:00" data-label="10:00 AM" aria-describedby="time-error"><span class="slot__box">10:00 AM</span></label>
-                    <label class="slot"><input class="visually-hidden" type="radio" name="time" value="11:30" data-label="11:30 AM" aria-describedby="time-error"><span class="slot__box">11:30 AM</span></label>
-                    <label class="slot"><input class="visually-hidden" type="radio" name="time" value="13:00" data-label="1:00 PM" aria-describedby="time-error"><span class="slot__box">1:00 PM</span></label>
-                    <label class="slot"><input class="visually-hidden" type="radio" name="time" value="15:00" data-label="3:00 PM" aria-describedby="time-error"><span class="slot__box">3:00 PM</span></label>
-                    <label class="slot"><input class="visually-hidden" type="radio" name="time" value="16:30" data-label="4:30 PM" aria-describedby="time-error"><span class="slot__box">4:30 PM</span></label>
-                    <label class="slot"><input class="visually-hidden" type="radio" name="time" value="18:00" data-label="6:00 PM" aria-describedby="time-error"><span class="slot__box">6:00 PM</span></label>
-                  </div>
-                  <p class="field__error" id="time-error" hidden></p>
-                </fieldset>
-              </div>
-            </fieldset>
-
-            <hr class="booking__divider">
-
             <div class="summary">
               <div class="summary__selected">
                 <p class="summary__label">Your demo</p>
-                <p class="summary__value" id="summary-value">Pick a date and time</p>
+                <p class="summary__value">We’ll call you to fix a time</p>
               </div>
-              <button class="btn btn--primary" type="submit">Confirm my demo&nbsp; <span class="arr" aria-hidden="true">→</span></button>
+              <button class="btn btn--primary" id="booking-submit" type="submit">Send&nbsp; <span class="arr" aria-hidden="true">→</span></button>
             </div>
 
-            <p class="booking__note">Need a different time? Call or <a href="https://wa.me/919970811984">WhatsApp</a> us on <a href="tel:+919970811984">99708 11984</a>.</p>
+            <p class="booking__send-error" id="booking-send-error" role="alert" hidden></p>
+
+            <div class="booking__trap" aria-hidden="true">
+              <label for="bk-trap">Leave this empty</label>
+              <input id="bk-trap" type="text" tabindex="-1" autocomplete="off">
+            </div>
           </form>
 
-          <!-- Shown by contact.js after a valid submit (no data is sent; see the backend hook comment above). -->
+          <!--
+            Shown by contact.js after a valid submit. data-when="sent": the request reached our inbox.
+            data-when="email": no access key yet, so a pre-filled email was opened instead.
+          -->
           <div class="booking__done" id="booking-done" hidden>
             <img class="booking__done-icon" src="assets/contact/step-done.svg" width="56" height="56" alt="">
-            <h3 class="booking__done-title" id="booking-done-title" tabindex="-1">Thanks, <span id="done-name"></span>. Your demo is booked.</h3>
-            <div class="booking__done-when">
-              <p class="summary__label">Your demo</p>
-              <p class="summary__value" id="done-when"></p>
-            </div>
-            <p class="booking__done-text">Someone from the Clero team will call you on <span id="done-phone"></span> to confirm.</p>
-            <p class="booking__note">Need a different time? Call or <a href="https://wa.me/919970811984">WhatsApp</a> us on <a href="tel:+919970811984">99708 11984</a>.</p>
-            <button class="booking__edit" id="booking-edit" type="button">Change details</button>
+            <h3 class="booking__done-title" id="booking-done-title" tabindex="-1">Thanks, <span class="done-name"></span>. <span data-when="sent">Your request is sent.</span><span data-when="email" hidden>Your email is ready to send.</span></h3>
+            <p class="booking__done-text" data-when="sent">We’ll call you on <span class="done-phone"></span> to fix a time for your free demo.</p>
+            <p class="booking__note" data-when="sent">Want to talk sooner? Call or <a href="https://wa.me/919970811984">WhatsApp</a> us on <a href="tel:+919970811984">99708 11984</a>.</p>
+            <p class="booking__done-text" data-when="email" hidden>A new email should now be open with your details, addressed to <a href="mailto:heyclero@gmail.com">heyclero@gmail.com</a>. Press Send there, and we’ll call you on <span class="done-phone"></span> to fix a time for your demo.</p>
+            <p class="booking__note" data-when="email" hidden>Email didn’t open? <a id="done-mailto" href="mailto:heyclero@gmail.com">Try again</a>, use <a id="done-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=heyclero@gmail.com" target="_blank" rel="noopener">Gmail in your browser</a>, or call or <a href="https://wa.me/919970811984">WhatsApp</a> us on <a href="tel:+919970811984">99708 11984</a>.</p>
+            <button class="booking__edit" id="booking-edit" type="button" data-when="email" hidden>Change details</button>
           </div>
         </section>
       </div>

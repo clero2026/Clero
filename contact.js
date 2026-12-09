@@ -1,136 +1,32 @@
-// Contact page: the "Book a demo" card – calendar, time slots, stepper, validation and
-// the inline confirmation. There is no backend: nothing typed here leaves the browser.
+// Contact page: the "Book a demo" card – validation, stepper, sending and the inline confirmation.
+// The site has no server of its own, so a valid form is posted to Web3Forms, which emails it to
+// heyclero@gmail.com. If no access key is set below, Send opens a pre-filled email instead.
 (function () {
   'use strict';
 
   const form = document.getElementById('booking-form');
   if (!form) return;
 
-  const BOOKABLE_DAYS = 30;     // people can book any of the next 30 working days
-  const CLOSED_WEEKDAYS = [0];  // Sunday: no demos
-  const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-    'August', 'September', 'October', 'November', 'December'];
+  // Web3Forms access key for heyclero@gmail.com (free at web3forms.com). It is meant to sit in
+  // public code: it can only deliver messages to that one inbox. Leave it empty to fall back to
+  // opening a pre-filled email.
+  const WEB3FORMS_KEY = '7e915050-b9e0-4732-a19f-1b0915b1f0a2';
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+  const TIMEOUT_MS = 20000;
+
+  const TO = 'heyclero@gmail.com';
 
   const card = document.getElementById('book-demo');
   const done = document.getElementById('booking-done');
   const doneTitle = document.getElementById('booking-done-title');
-  const grid = document.getElementById('cal-grid');
-  const monthLabel = document.getElementById('cal-month');
-  const prevBtn = document.getElementById('cal-prev');
-  const nextBtn = document.getElementById('cal-next');
-  const timesDay = document.getElementById('times-day');
-  const summaryValue = document.getElementById('summary-value');
-  const dateInput = document.getElementById('bk-date');
-  const dateError = document.getElementById('date-error');
-  const timeError = document.getElementById('time-error');
-  const timeInputs = Array.from(form.querySelectorAll('input[name="time"]'));
+  const doneMailto = document.getElementById('done-mailto');
+  const doneGmail = document.getElementById('done-gmail');
+  const submitBtn = document.getElementById('booking-submit');
+  const submitLabel = submitBtn.innerHTML;
+  const sendError = document.getElementById('booking-send-error');
+  const trap = document.getElementById('bk-trap');
   const steps = Array.from(card.querySelectorAll('.stepper__step'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  const pad = (n) => String(n).padStart(2, '0');
-  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  const shortDay = (d) => `${WEEKDAYS[d.getDay()].slice(0, 3)}, ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
-  const longDay = (d) => `${WEEKDAYS[d.getDay()].slice(0, 3)}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-  const monthIndex = (d) => d.getFullYear() * 12 + d.getMonth();
-
-  // ---------- Bookable dates: the next N working days, starting tomorrow ----------
-  const bookable = [];
-  const cursor = new Date();
-  cursor.setHours(0, 0, 0, 0);
-  while (bookable.length < BOOKABLE_DAYS) {
-    cursor.setDate(cursor.getDate() + 1);
-    if (!CLOSED_WEEKDAYS.includes(cursor.getDay())) bookable.push(new Date(cursor));
-  }
-  const bookableIso = new Set(bookable.map(iso));
-  const firstDay = bookable[0];
-  const lastDay = bookable[bookable.length - 1];
-
-  let selectedDate = firstDay;   // the first free working day is preselected
-  let selectedTime = null;       // { value, label }
-  let view = new Date(firstDay.getFullYear(), firstDay.getMonth(), 1);
-  let submitted = false;
-
-  // ---------- Calendar ----------
-  function renderMonth() {
-    const y = view.getFullYear();
-    const m = view.getMonth();
-    monthLabel.textContent = `${MONTHS[m]} ${y}`;
-
-    const offset = (view.getDay() + 6) % 7;            // weeks start on Monday
-    const daysInMonth = new Date(y, m + 1, 0).getDate();
-    const cells = Math.ceil((offset + daysInMonth) / 7) * 7;
-    const selectedIso = selectedDate ? iso(selectedDate) : '';
-    const frag = document.createDocumentFragment();
-
-    for (let i = 0; i < cells; i++) {
-      const d = new Date(y, m, 1 - offset + i);
-      if (d.getMonth() !== m) {
-        const filler = document.createElement('span');
-        filler.className = 'cal__day is-outside';
-        filler.setAttribute('aria-hidden', 'true');
-        filler.textContent = pad(d.getDate());
-        frag.appendChild(filler);
-        continue;
-      }
-
-      const value = iso(d);
-      const open = bookableIso.has(value);
-      const label = document.createElement('label');
-      label.className = open ? 'cal__day' : 'cal__day is-disabled';
-
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = 'day';
-      input.value = value;
-      input.className = 'visually-hidden';
-      input.disabled = !open;
-      input.checked = open && value === selectedIso;
-      input.setAttribute('aria-describedby', 'date-error');
-
-      const num = document.createElement('span');
-      num.className = 'cal__num';
-      num.setAttribute('aria-hidden', 'true');
-      num.textContent = pad(d.getDate());
-
-      const name = document.createElement('span');
-      name.className = 'visually-hidden';
-      name.textContent = `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[m]}${open ? '' : ', not available'}`;
-
-      label.append(input, num, name);
-      frag.appendChild(label);
-    }
-
-    grid.replaceChildren(frag);
-    prevBtn.disabled = monthIndex(view) <= monthIndex(firstDay);
-    nextBtn.disabled = monthIndex(view) >= monthIndex(lastDay);
-  }
-
-  function changeMonth(delta, button) {
-    view = new Date(view.getFullYear(), view.getMonth() + delta, 1);
-    renderMonth();
-    if (button.disabled) (button === prevBtn ? nextBtn : prevBtn).focus();
-  }
-
-  prevBtn.addEventListener('click', () => changeMonth(-1, prevBtn));
-  nextBtn.addEventListener('click', () => changeMonth(1, nextBtn));
-
-  grid.addEventListener('change', (e) => {
-    const input = e.target;
-    if (input.name !== 'day') return;
-    const [y, m, d] = input.value.split('-').map(Number);
-    selectedDate = new Date(y, m - 1, d);
-    showError(null, dateError, '');
-    refresh();
-  });
-
-  timeInputs.forEach((input) => {
-    input.addEventListener('change', () => {
-      selectedTime = { value: input.value, label: input.dataset.label };
-      showError(null, timeError, '');
-      refresh();
-    });
-  });
 
   // ---------- Fields and validation ----------
   function phoneDigits(raw) {
@@ -167,7 +63,6 @@
   function showError(control, errorEl, message) {
     errorEl.textContent = message;
     errorEl.hidden = !message;
-    if (!control) return;
     if (message) control.setAttribute('aria-invalid', 'true');
     else control.removeAttribute('aria-invalid');
   }
@@ -185,7 +80,9 @@
     });
   });
 
-  // ---------- Stepper + summary ----------
+  // ---------- Stepper: 1 Your details, 2 Send ----------
+  let submitted = false;
+
   function setStep(step, state) {
     step.dataset.state = state;
     if (state === 'current') step.setAttribute('aria-current', 'step');
@@ -196,31 +93,62 @@
 
   function updateStepper() {
     const detailsDone = rules.every((rule) => !messageFor(rule));
-    const timeDone = Boolean(selectedDate && selectedTime);
     setStep(steps[0], detailsDone ? 'done' : 'current');
-    setStep(steps[1], timeDone ? 'done' : detailsDone ? 'current' : 'upcoming');
-    setStep(steps[2], submitted ? 'done' : detailsDone && timeDone ? 'current' : 'upcoming');
+    setStep(steps[1], submitted ? 'done' : detailsDone ? 'current' : 'upcoming');
   }
 
-  function refresh() {
-    dateInput.value = selectedDate ? iso(selectedDate) : '';
-    timesDay.textContent = selectedDate ? ` · ${shortDay(selectedDate)}` : '';
+  // ---------- What gets sent ----------
+  const value = (id) => document.getElementById(id).value.trim();
+  const shopsText = () => {
+    const shops = document.getElementById('bk-shops');
+    return shops.options[shops.selectedIndex].text;
+  };
+  const subjectLine = () => `Demo request: ${value('bk-shop')}, ${value('bk-city')}`;
 
-    summaryValue.textContent = selectedDate ? `${longDay(selectedDate)} · ` : '';
-    if (selectedTime) {
-      summaryValue.append(selectedTime.label);
-    } else {
-      const hint = document.createElement('span');
-      hint.className = 'summary__muted';
-      hint.textContent = selectedDate ? 'pick a time' : 'Pick a date and time';
-      summaryValue.append(hint);
-    }
-    updateStepper();
+  // Web3Forms emails every field as a row, under these names.
+  function payload() {
+    return {
+      access_key: WEB3FORMS_KEY,
+      subject: subjectLine(),
+      from_name: 'Clero website',
+      Name: value('bk-name'),
+      Shop: value('bk-shop'),
+      'Phone / WhatsApp': value('bk-phone'),
+      City: value('bk-city'),
+      Shops: shopsText(),
+    };
+  }
+
+  // The same details as a ready-to-send email (fallback when there is no key, or sending fails).
+  function buildEmail() {
+    const subject = subjectLine();
+    const body = [
+      'Hi Clero team,',
+      '',
+      'I would like a free demo of Clero.',
+      '',
+      `Name: ${value('bk-name')}`,
+      `Shop: ${value('bk-shop')}`,
+      `Phone / WhatsApp: ${value('bk-phone')}`,
+      `City: ${value('bk-city')}`,
+      `Shops: ${shopsText()}`,
+      '',
+      'Please call me to fix a time.',
+    ].join('\r\n');
+    const su = encodeURIComponent(subject);
+    const b = encodeURIComponent(body);
+    return {
+      mailto: `mailto:${TO}?subject=${su}&body=${b}`,
+      gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TO)}&su=${su}&body=${b}`,
+    };
   }
 
   // ---------- Submit ----------
+  let sending = false;
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (sending) return;
     let firstInvalid = null;
 
     rules.forEach((rule) => {
@@ -229,30 +157,79 @@
       if (message && !firstInvalid) firstInvalid = rule.el;
     });
 
-    if (!selectedDate) {
-      showError(null, dateError, 'Please pick a date for your demo.');
-      if (!firstInvalid) firstInvalid = grid.querySelector('input:not(:disabled)') || nextBtn;
-    }
-    if (!selectedTime) {
-      showError(null, timeError, 'Please pick a time for your demo.');
-      if (!firstInvalid) firstInvalid = timeInputs[0];
-    }
-
     if (firstInvalid) {
       firstInvalid.focus();
       return;
     }
-    handleSuccess();
+    hideSendError();
+
+    // A bot filled in the hidden field: look as if it worked, send nothing.
+    if (trap.value) return showDone('sent');
+
+    if (!WEB3FORMS_KEY) {
+      showDone('email');
+      // Open the pre-filled email (same link as "Try again"), still inside the click on Send.
+      doneMailto.click();
+      return;
+    }
+    send();
   });
 
-  function handleSuccess() {
-    // Backend / WhatsApp hook: no server yet, so nothing is sent. To take real bookings, send
-    // new FormData(form) (name, shop, phone, city, shops, date, time) to a booking endpoint here,
-    // or open https://wa.me/919970811984?text=<booking summary>, then show the confirmation.
-    const name = document.getElementById('bk-name').value.trim();
-    document.getElementById('done-name').textContent = name.split(/\s+/)[0];
-    document.getElementById('done-when').textContent = `${longDay(selectedDate)} · ${selectedTime.label}`;
-    document.getElementById('done-phone').textContent = document.getElementById('bk-phone').value.trim();
+  async function send() {
+    setSending(true);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload()),
+        signal: controller.signal,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+      showDone('sent');
+    } catch (err) {
+      showSendError();
+    } finally {
+      clearTimeout(timer);
+      setSending(false);
+    }
+  }
+
+  function setSending(on) {
+    sending = on;
+    submitBtn.disabled = on;
+    submitBtn.innerHTML = on ? 'Sending…' : submitLabel;
+    form.setAttribute('aria-busy', String(on));
+  }
+
+  // Sending failed (no internet, timeout, service error): keep the form as it is and offer email.
+  function showSendError() {
+    const link = document.createElement('a');
+    link.href = buildEmail().mailto;
+    link.textContent = 'send it by email';
+    sendError.replaceChildren(
+      'Sorry, your request didn’t go through. Check your internet and press Send again, or ',
+      link,
+      ' instead.'
+    );
+    sendError.hidden = false;
+  }
+
+  function hideSendError() {
+    sendError.hidden = true;
+    sendError.replaceChildren();
+  }
+
+  // mode "sent": the request reached our inbox. mode "email": a pre-filled email was opened.
+  function showDone(mode) {
+    const email = buildEmail();
+    done.querySelectorAll('.done-name').forEach((el) => { el.textContent = value('bk-name').split(/\s+/)[0]; });
+    done.querySelectorAll('.done-phone').forEach((el) => { el.textContent = value('bk-phone'); });
+    done.querySelectorAll('[data-when]').forEach((el) => { el.hidden = el.dataset.when !== mode; });
+    doneMailto.href = email.mailto;
+    doneGmail.href = email.gmail;
 
     submitted = true;
     form.hidden = true;
@@ -271,9 +248,5 @@
   });
 
   // ---------- Start ----------
-  renderMonth();
-  refresh();
-  // Announce later month changes and slot choices, but not the initial fill on page load.
-  monthLabel.setAttribute('aria-live', 'polite');
-  summaryValue.setAttribute('aria-live', 'polite');
+  updateStepper();
 })();
