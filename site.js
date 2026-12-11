@@ -52,11 +52,11 @@
     ['.cta-band__inner', 'stagger'], ['.footer__info', 'stagger'], ['.footer__bottom', 'rise'],
     // home
     ['.why__head', 'stagger'], ['.why__col', 'stagger'],
-    ['.modules__title', 'rise'], ['.tabs', 'rise'],
-    ['.banner__copy', 'stagger'],
+    ['.modules__title', 'rise'], ['.tabs', 'rise'], ['.mod__copy', 'stagger'],
     ['.strip__head', 'stagger'], ['.strip__list', 'stagger'],
     ['.reader__copy', 'stagger'], ['.specs', 'stagger'],
     ['.seo__head', 'stagger'], ['.seo__cols', 'stagger'],
+    ['.train__head', 'rise'], ['.train__cards', 'stagger'], ['.train__foot', 'rise'],
     ['.blogs__head', 'stagger'], ['.posts', 'stagger'], ['.cta', 'stagger'],
     // about
     ['.story__text', 'stagger'],

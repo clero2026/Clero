@@ -1,27 +1,28 @@
-// Modules section: switch the app screen when a tab is chosen (click or arrow keys).
+// Modules section: switch the panel when a tab is chosen (click or arrow keys).
 (function () {
   const tabs = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
   if (!tabs.length) return;
 
-  // A coral pill slides behind the selected tab (styles in home.css).
+  // A white tile slides behind the selected tab (styles in home.css).
   const tablist = tabs[0].parentElement;
-  const pill = document.createElement('span');
-  pill.className = 'tabs__pill';
-  pill.setAttribute('aria-hidden', 'true');
-  tablist.prepend(pill);
-  tablist.classList.add('tabs--pill');
+  const thumb = document.createElement('span');
+  thumb.className = 'tabs__thumb';
+  thumb.setAttribute('aria-hidden', 'true');
+  tablist.prepend(thumb);
+  tablist.classList.add('tabs--thumb');
 
-  function placePill() {
+  function placeThumb() {
     const tab = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
-    pill.style.width = `${tab.offsetWidth}px`;
-    pill.style.height = `${tab.offsetHeight}px`;
-    pill.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
+    thumb.style.width = `${tab.offsetWidth}px`;
+    thumb.style.height = `${tab.offsetHeight}px`;
+    // offsetTop too, so it also follows the tabs onto their second row on tablets and phones
+    thumb.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
   }
-  placePill();
-  // Only animate after the first placement, so the pill does not fly in on page load.
+  placeThumb();
+  // Only animate after the first placement, so the tile does not fly in on page load.
   requestAnimationFrame(() => requestAnimationFrame(() => tablist.classList.add('is-ready')));
-  if ('ResizeObserver' in window) new ResizeObserver(placePill).observe(tablist);
-  if (document.fonts) document.fonts.ready.then(placePill);
+  if ('ResizeObserver' in window) new ResizeObserver(placeThumb).observe(tablist);
+  if (document.fonts) document.fonts.ready.then(placeThumb);
 
   function select(tab, focus) {
     tabs.forEach((t) => {
@@ -30,7 +31,7 @@
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
-    placePill();
+    placeThumb();
     if (focus) tab.focus();
   }
 
@@ -51,9 +52,9 @@
     });
   });
 
-  // Hidden panels' images are lazy; warm them up once the page has loaded so switching is instant.
+  // Hidden panels' photos are lazy; warm them up once the page has loaded so switching is instant.
   window.addEventListener('load', () => {
-    document.querySelectorAll('.screen__panel img[loading="lazy"]').forEach((img) => {
+    document.querySelectorAll('.mod__panel img[loading="lazy"]').forEach((img) => {
       const pre = new Image();
       pre.src = img.src;
     });

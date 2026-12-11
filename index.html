@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="home.css?v=20261209">
+  <link rel="stylesheet" href="home.css?v=20261211">
   <link rel="icon" href="assets/img/clero-icon.png">
 </head>
 <body>
@@ -42,13 +42,15 @@
         <span class="accent">for growing jewellers</span>
       </h1>
       <p class="hero__sub">
-        <span>Clero gives your shop the depth of a full ERP with the ease of a phone app.</span>
-        <span>One connected system runs your billing, stock, gold rates, GST, accounts and customers,</span>
-        <span>so you spend less time on paperwork and more time selling.</span>
+        <span class="d-txt">
+          <span>Clero gives your shop the depth of a full ERP with the ease of a phone app.</span>
+          <span>One connected system runs your billing, stock, gold rates, GST, accounts and customers,</span>
+          <span>so you spend less time on paperwork and more time selling.</span>
+        </span>
+        <span class="m-txt">Billing, stock, gold rates and GST in one simple app.</span>
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="contact.html#book-demo">Talk to an expert</a>
-        <a class="btn btn--light" href="#modules">See it in action</a>
       </div>
     </div>
 
@@ -65,7 +67,7 @@
       <div class="container">
         <div class="why__head">
           <h2 class="h-display">Jewellery software, built the way your shop actually works</h2>
-          <p class="lead">One simple system for every counter, every shop and every piece of stock, with full control over how it is set up.</p>
+          <p class="lead"><span class="d-txt">One simple system for every counter, every shop and every piece of stock, with full control over how it is set up.</span><span class="m-txt">One system for every counter, shop and piece.</span></p>
         </div>
 
         <div class="why__grid">
@@ -73,28 +75,28 @@
             <article class="feature">
               <span class="feature__num">01</span>
               <h3>Every piece, tracked to the gram</h3>
-              <p>Gross weight, net weight, stones, purity and making charges sit on every tag, so your stock is always right, piece by piece.</p>
+              <p><span class="d-txt">Gross weight, net weight, stones, purity and making charges sit on every tag, so your stock is always right, piece by piece.</span><span class="m-txt">Weight, purity, stones and making on every tag.</span></p>
             </article>
             <article class="feature">
               <span class="feature__num">02</span>
               <h3>Bills in seconds, sent on WhatsApp</h3>
-              <p>Put pieces on the RFID reader and the GST bill builds itself with today’s gold rate, then reaches your customer on WhatsApp.</p>
+              <p><span class="d-txt">Put pieces on the RFID reader and the GST bill builds itself with today’s gold rate, then reaches your customer on WhatsApp.</span><span class="m-txt">Scan, bill at today’s gold rate, send on WhatsApp.</span></p>
             </article>
           </div>
 
-          <img class="why__img" src="assets/img/why-clero.jpg" width="432" height="541"
-               alt="Jeweller using Clero's Mastersheet of metal rates on a laptop">
+          <img class="why__img" src="assets/img/why-jeweller.jpg" width="432" height="541"
+               alt="Jeweller smiling while working on a laptop at the showroom counter, with gold necklaces on display behind">
 
           <div class="why__col">
             <article class="feature">
               <span class="feature__num">03</span>
               <h3>Set up in days, not months</h3>
-              <p>We move all your old data across and train your staff for up to a week. No new machines to buy, no typing everything again.</p>
+              <p><span class="d-txt">We move all your old data across and train your staff for up to a week. No new machines to buy, no typing everything again.</span><span class="m-txt">We move your data and train your staff.</span></p>
             </article>
             <article class="feature">
               <span class="feature__num">04</span>
               <h3>Every shop on one phone</h3>
-              <p>Run 3 or 4 shops from one login. See each shop’s sales, stock and pending payments together, from the counter or from home.</p>
+              <p><span class="d-txt">Run 3 or 4 shops from one login. See each shop’s sales, stock and pending payments together, from the counter or from home.</span><span class="m-txt">Every shop’s sales, stock and payments in one login.</span></p>
             </article>
           </div>
         </div>
@@ -102,46 +104,215 @@
     </section>
 
     <!-- ============ MODULES (tabs) ============ -->
+    <!-- Six tabs (icon over name); each panel pairs a photo, with a small app-style card on it, and the copy -->
     <section class="modules" id="modules">
-      <div class="container modules__inner">
+      <div class="container">
         <h2 class="h-display modules__title">Designed&nbsp; around&nbsp; real&nbsp; shop workflows</h2>
 
-        <div class="tabs" role="tablist" aria-label="Clero modules">
-          <button class="tab" role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true">Dashboard</button>
-          <button class="tab" role="tab" id="tab-inventory" aria-controls="panel-inventory" aria-selected="false" tabindex="-1">Inventory</button>
-          <button class="tab" role="tab" id="tab-reports" aria-controls="panel-reports" aria-selected="false" tabindex="-1">Reports</button>
-          <button class="tab" role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false" tabindex="-1">Billing</button>
-          <button class="tab" role="tab" id="tab-customers" aria-controls="panel-customers" aria-selected="false" tabindex="-1">Customers</button>
+        <div class="tabs" role="tablist" aria-label="What Clero does">
+          <button class="tab" role="tab" id="tab-inventory" aria-controls="panel-inventory" aria-selected="true">
+            <span class="tab__ico"><svg class="tab__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 16.4 5.3v5L12 12.8 7.6 10.3v-5z"/><path d="M7.6 5.3 12 7.8l4.4-2.5M12 7.8v5"/><path d="M7.6 10.3 12 12.8v5l-4.4 2.5L3.2 17.8v-5z"/><path d="M3.2 12.8l4.4 2.5 4.4-2.5M7.6 15.3v5"/><path d="M16.4 10.3l4.4 2.5v5l-4.4 2.5L12 17.8"/><path d="M12 12.8l4.4 2.5 4.4-2.5M16.4 15.3v5"/></svg></span>
+            <span>Inventory</span>
+          </button>
+          <button class="tab" role="tab" id="tab-rfid" aria-controls="panel-rfid" aria-selected="false" tabindex="-1">
+            <span class="tab__ico"><svg class="tab__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8V5.5a2 2 0 0 1 2-2H8M16 3.5h2.5a2 2 0 0 1 2 2V8M20.5 16v2.5a2 2 0 0 1-2 2H16M8 20.5H5.5a2 2 0 0 1-2-2V16"/><path d="M8 8v8M10.75 8v8M13.25 8v8M16 8v8"/></svg></span>
+            <span><span class="d-txt">RFID &amp; Barcode</span><span class="m-txt">RFID</span></span>
+          </button>
+          <button class="tab" role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false" tabindex="-1">
+            <span class="tab__ico"><svg class="tab__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9.5 7.5h5M9.5 10h5M12 7.5c1.5 0 2.5.95 2.5 2.25S13.5 12 12 12h-2.5l4 4"/></svg></span>
+            <span>Billing</span>
+          </button>
+          <button class="tab" role="tab" id="tab-whatsapp" aria-controls="panel-whatsapp" aria-selected="false" tabindex="-1">
+            <span class="tab__ico"><svg class="tab__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.6c.3-.5.7-.5 1-.4l.8 1.8c.1.3-.4.8-.6 1.1.5 1.1 1.4 2 2.5 2.5.3-.2.8-.7 1.1-.6l1.8.8c.1.3.1.7-.4 1-.9.6-2.2.6-3.6-.2a7.6 7.6 0 0 1-2.8-2.8c-.8-1.4-.8-2.7-.2-3.6z"/></svg></span>
+            <span>WhatsApp</span>
+          </button>
+          <button class="tab" role="tab" id="tab-branches" aria-controls="panel-branches" aria-selected="false" tabindex="-1">
+            <span class="tab__ico"><svg class="tab__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.6 4h12.8L20 9.5"/><path d="M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0"/><path d="M5.5 12v8.5h13V12"/><path d="M10 20.5v-5h4v5"/></svg></span>
+            <span>Branches</span>
+          </button>
+          <button class="tab" role="tab" id="tab-accounts" aria-controls="panel-accounts" aria-selected="false" tabindex="-1">
+            <span class="tab__ico"><svg class="tab__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9.5" cy="6.5" rx="5.5" ry="2.5"/><path d="M4 6.5v3.25c0 1.38 2.46 2.5 5.5 2.5s5.5-1.12 5.5-2.5V6.5"/><path d="M4 9.75V13c0 1.38 2.46 2.5 5.5 2.5"/><ellipse cx="15.5" cy="14" rx="4.5" ry="2"/><path d="M11 14v3.5c0 1.1 2 2 4.5 2s4.5-.9 4.5-2V14"/></svg></span>
+            <span>Accounts</span>
+          </button>
         </div>
 
-        <div class="screen">
-          <div class="screen__panel" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
-            <img src="assets/img/screen-dashboard.png" width="1280" height="741" alt="Clero dashboard with stock, gold value, orders and payment reminders">
+        <div class="mod">
+          <div class="mod__panel" role="tabpanel" id="panel-inventory" aria-labelledby="tab-inventory">
+            <div class="mod__visual">
+              <div class="mod__media">
+                <img src="assets/img/mod-inventory.jpg" width="1320" height="940"
+                     alt="Emerald and diamond drop earrings with a matching pendant on a stone surface">
+              </div>
+              <div class="mod__card mod__card--tl" aria-hidden="true">
+                <span class="mod__chip mod__chip--green">In stock</span>
+                <strong>Emerald drop earrings</strong>
+                <span class="mod__meta">18K Gold <i>·</i> 9.42 g</span>
+              </div>
+            </div>
+            <div class="mod__copy">
+              <h3 class="mod__title">Every detail of every piece</h3>
+              <p class="m-hide">Keep weights, purity and stone details together in one record for each ornament.</p>
+              <ul class="mod__list">
+                <li>Track gross and net weight</li>
+                <li>Record diamond and gemstone details</li>
+                <li>Attach photos and certificates</li>
+              </ul>
+              <a class="btn btn--primary" href="contact.html#book-demo">Book a demo</a>
+            </div>
           </div>
-          <div class="screen__panel" role="tabpanel" id="panel-inventory" aria-labelledby="tab-inventory" hidden>
-            <img src="assets/img/screen-inventory.png" width="1280" height="741" loading="lazy" alt="Clero inventory list of jewellery items with weight and purity">
+          <div class="mod__panel" role="tabpanel" id="panel-rfid" aria-labelledby="tab-rfid" hidden>
+            <div class="mod__visual">
+              <div class="mod__media">
+                <img src="assets/img/mod-rfid.jpg" width="1320" height="940" loading="lazy"
+                     alt="Staff member holding an RFID reader over a velvet tray of tagged gold rings at a showroom counter">
+              </div>
+              <div class="mod__card mod__card--tl" aria-hidden="true">
+                <span class="mod__chip">Tray scanned</span>
+                <strong>12 rings found</strong>
+                <span class="mod__meta">Nothing missing</span>
+              </div>
+            </div>
+            <div class="mod__copy">
+              <h3 class="mod__title">Check stock with one scan</h3>
+              <p class="m-hide">Tag every piece with RFID or a barcode, so daily stock checks and audits take minutes, not hours.</p>
+              <ul class="mod__list">
+                <li>Count a full tray at once with RFID</li>
+                <li>Barcode tags for every piece</li>
+                <li>See what is in stock, sold or reserved</li>
+              </ul>
+              <a class="btn btn--primary" href="contact.html#book-demo">Book a demo</a>
+            </div>
           </div>
-          <div class="screen__panel" role="tabpanel" id="panel-reports" aria-labelledby="tab-reports" hidden>
-            <img src="assets/img/screen-reports.png" width="1280" height="741" loading="lazy" alt="Clero Stock Report with total pieces, total weight, stock value and a summary by metal and purity">
+          <div class="mod__panel" role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" hidden>
+            <div class="mod__visual">
+              <div class="mod__media">
+                <img src="assets/img/mod-billing.jpg" width="1320" height="940" loading="lazy"
+                     alt="Receipt printer printing a diamond bangle invoice beside the bangle in an open velvet box">
+              </div>
+              <div class="mod__card mod__card--tl" aria-hidden="true">
+                <span class="mod__chip">GST invoice</span>
+                <strong>Diamond bangle</strong>
+                <span class="mod__meta">GST 3% added</span>
+              </div>
+            </div>
+            <div class="mod__copy">
+              <h3 class="mod__title">GST bills in seconds</h3>
+              <p class="m-hide">Scan the piece and Clero builds the invoice, with today’s gold rate, making charges and GST worked out for you.</p>
+              <ul class="mod__list">
+                <li>CGST and SGST added on every bill</li>
+                <li>Your shop’s logo and branding</li>
+                <li>Print at the counter or share as a PDF</li>
+              </ul>
+              <a class="btn btn--primary" href="contact.html#book-demo">Book a demo</a>
+            </div>
           </div>
-          <div class="screen__panel" role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" hidden>
-            <img src="assets/img/screen-billing.png" width="1280" height="741" loading="lazy" alt="Clero billing screen with a GST invoice">
+          <div class="mod__panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" hidden>
+            <div class="mod__visual">
+              <div class="mod__media">
+                <img src="assets/img/mod-whatsapp.jpg" width="1320" height="940" loading="lazy"
+                     alt="Phone showing a WhatsApp chat with a customer about a diamond bangle, with the bangle on a velvet tray beside it">
+              </div>
+              <div class="mod__card mod__card--bl" aria-hidden="true">
+                <span class="mod__chip mod__chip--green">Sent on WhatsApp</span>
+                <strong>Invoice_01457.pdf</strong>
+                <span class="mod__meta">Delivered to Priya</span>
+              </div>
+            </div>
+            <div class="mod__copy">
+              <h3 class="mod__title">Bills that reach customers on WhatsApp</h3>
+              <p class="m-hide">Share every invoice as a PDF on WhatsApp, straight from the bill, the moment it is made.</p>
+              <ul class="mod__list">
+                <li>Send the bill in a tap</li>
+                <li>A branded PDF your customer can keep</li>
+                <li>Print a copy at the counter too</li>
+              </ul>
+              <a class="btn btn--primary" href="contact.html#book-demo">Book a demo</a>
+            </div>
           </div>
-          <div class="screen__panel" role="tabpanel" id="panel-customers" aria-labelledby="tab-customers" hidden>
-            <img src="assets/img/screen-customers.png" width="1280" height="741" loading="lazy" alt="Clero customers list with each customer’s phone number, email, city and GSTIN">
+          <div class="mod__panel" role="tabpanel" id="panel-branches" aria-labelledby="tab-branches" hidden>
+            <div class="mod__visual">
+              <div class="mod__media">
+                <img src="assets/img/mod-branches.jpg" width="1320" height="940" loading="lazy"
+                     alt="Customer looking at a gold necklace with a sales assistant while a staff member checks stock on a tablet">
+              </div>
+              <div class="mod__card mod__card--tc" aria-hidden="true">
+                <span class="mod__chip">All branches</span>
+                <strong>3 shops</strong>
+                <span class="mod__meta">One login</span>
+              </div>
+            </div>
+            <div class="mod__copy">
+              <h3 class="mod__title">Every shop on one login</h3>
+              <p class="m-hide">For jewellers with more than one showroom, Clero connects every branch to one login.</p>
+              <ul class="mod__list">
+                <li>Compare sales across shops</li>
+                <li>See stock and pending payments for each branch</li>
+                <li>Check in from the counter or your phone</li>
+              </ul>
+              <a class="btn btn--primary" href="contact.html#book-demo">Book a demo</a>
+            </div>
+          </div>
+          <div class="mod__panel" role="tabpanel" id="panel-accounts" aria-labelledby="tab-accounts" hidden>
+            <div class="mod__visual">
+              <div class="mod__media">
+                <img src="assets/img/mod-accounts.jpg" width="1320" height="940" loading="lazy"
+                     alt="Jeweller working through a handwritten ledger with a calculator and a stack of bills at a showroom desk">
+              </div>
+              <div class="mod__card mod__card--tl" aria-hidden="true">
+                <span class="mod__chip">Pending payments</span>
+                <strong>₹1,24,500</strong>
+                <span class="mod__meta">From 6 customers</span>
+              </div>
+            </div>
+            <div class="mod__copy">
+              <h3 class="mod__title">Your accounts, always up to date</h3>
+              <p class="m-hide">Every bill and payment feeds your reports, so you know what is sold, what is in stock and who still owes you.</p>
+              <ul class="mod__list">
+                <li>Track pending payments by customer</li>
+                <li>Stock value by metal and purity</li>
+                <li>Sales, stock and GST reports</li>
+              </ul>
+              <a class="btn btn--primary" href="contact.html#book-demo">Book a demo</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ DEMO BANNER ============ -->
-    <section class="banner" aria-labelledby="banner-title">
-      <img class="banner__img" src="assets/img/demo-banner.jpg" width="1440" height="693" alt="" aria-hidden="true">
-      <div class="container banner__inner">
-        <div class="banner__copy">
-          <h2 id="banner-title">Ready to simplify your <span>diamond store operations?</span></h2>
-          <p>See how Clero helps jewellery businesses manage inventory and billing more efficiently.</p>
-          <a class="btn-demo" href="contact.html#book-demo">Request Demo <img src="assets/svg/icon-arrow.svg" width="16" height="16" alt=""></a>
+    <!-- ============ TRAINING & SUPPORT ============ -->
+    <!-- 704px tall, full width: the photo fills the section, the pointers sit in white cards on the left.
+         Tablets and phones show the photo on top and the cards below, so the cards never hide the person. -->
+    <section class="train" id="training" aria-labelledby="train-title">
+      <img class="train__img" src="assets/img/support-team.jpg" width="1440" height="960" loading="lazy"
+           alt="Support executive wearing a headset, smiling while working on a laptop">
+      <div class="container train__inner">
+        <div class="train__body">
+          <div class="train__head">
+            <h2 class="train__title" id="train-title">We train <span>your staff</span></h2>
+          </div>
+          <div class="train__cards">
+            <article class="tcard">
+              <div class="tcard__head">
+                <span class="tcard__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.25"/><path d="M3 19.5c.5-3.4 3-5.5 6-5.5s5.5 2.1 6 5.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.2 14.1c2.6-.2 4.4 1.6 4.8 4.4"/></svg>
+                </span>
+                <h3>Up to 1 week of staff training</h3>
+              </div>
+              <p><span class="d-txt">Our team will train your staff for up to 1 week until everyone is comfortable using Clero.</span><span class="m-txt">Hands-on training for up to a week.</span></p>
+            </article>
+            <article class="tcard">
+              <div class="tcard__head">
+                <span class="tcard__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><path d="M4 13h2.5a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V13z"/><path d="M20 13h-2.5a1 1 0 0 0-1 1v3.5a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1V13z"/><path d="M19 18.5v.5a2.5 2.5 0 0 1-2.5 2.5H13"/></svg>
+                </span>
+                <h3>Dedicated support, all year</h3>
+              </div>
+              <p><span class="d-txt">Get dedicated year-round support for quick assistance, troubleshooting, and guidance whenever you need it.</span><span class="m-txt">Help whenever you need it, all year.</span></p>
+            </article>
+          </div>
+          <div class="train__foot">
+            <a class="btn btn--primary" href="contact.html#book-demo">Book a free demo</a>
+          </div>
         </div>
       </div>
     </section>
@@ -151,7 +322,7 @@
       <div class="strip__inner">
         <div class="strip__head">
           <h2 class="h-display">RFID &amp; Barcode Ready for Jewellery Businesses</h2>
-          <p>Our software supports RFID tags and barcode scanning, making it easier to track every jewellery item from stock entry to final billing.</p>
+          <p class="m-hide">Our software supports RFID tags and barcode scanning, making it easier to track every jewellery item from stock entry to final billing.</p>
         </div>
         <div class="strip__row">
           <img src="assets/img/rfid-tray.jpg" width="667" height="537"
@@ -180,7 +351,7 @@
         <div class="reader__top">
           <div class="reader__copy">
             <h2>Count a full jewellery tray in seconds</h2>
-            <p class="reader__lead">A pocket-sized HF RFID reader pairs with your phone over Bluetooth, so staff can walk the counter, read every tagged piece and match it against Clero's jewellery inventory without lifting items one by one.</p>
+            <p class="reader__lead"><span class="d-txt">A pocket-sized HF RFID reader pairs with your phone over Bluetooth, so staff can walk the counter, read every tagged piece and match it against Clero's jewellery inventory without lifting items one by one.</span><span class="m-txt">A pocket RFID reader that pairs with your phone and reads every tag.</span></p>
             <ul class="reader__bullets">
               <li>Daily stock checks without counting by hand</li>
               <li>Find missing or misplaced pieces faster</li>
@@ -208,23 +379,23 @@
       <div class="container">
         <div class="seo__head">
           <h2 class="h-display">Jewellery software for<br>jewellers across India</h2>
-          <p>Clero is built for retail showrooms, wholesalers, diamond jewellers, gold and silver jewellers and multi-store chains.</p>
+          <p><span class="d-txt">Clero is built for retail showrooms, wholesalers, diamond jewellers, gold and silver jewellers and multi-store chains.</span><span class="m-txt">For showrooms, wholesalers and multi-store chains.</span></p>
         </div>
         <div class="seo__cols">
           <div class="seo__col">
             <span class="eyebrow">01</span>
             <h3>Billing software</h3>
-            <p>Clero's billing software creates GST-ready invoices in seconds and works out weight, purity and making charges on every line. Bills carry your shop's branding and can be shared on WhatsApp or printed at the counter.</p>
+            <p><span class="d-txt">Clero's billing software creates GST-ready invoices in seconds and works out weight, purity and making charges on every line. Bills carry your shop's branding and can be shared on WhatsApp or printed at the counter.</span><span class="m-txt">GST bills in seconds, shared on WhatsApp or printed.</span></p>
           </div>
           <div class="seo__col">
             <span class="eyebrow">02</span>
             <h3>Inventory software</h3>
-            <p>Track gold, silver and diamond jewellery by tag, weight, purity and stones. RFID and barcode support makes daily stock checks and audits quicker and more accurate, and you always know what is in stock, sold or reserved.</p>
+            <p><span class="d-txt">Track gold, silver and diamond jewellery by tag, weight, purity and stones. RFID and barcode support makes daily stock checks and audits quicker and more accurate, and you always know what is in stock, sold or reserved.</span><span class="m-txt">Every piece tracked by tag, weight, purity and stones.</span></p>
           </div>
           <div class="seo__col">
             <span class="eyebrow">03</span>
             <h3>ERP for multiple stores</h3>
-            <p>For jewellers with more than one showroom, Clero connects every branch to one login. Owners can compare sales, stock and pending payments across shops from the counter computer or a phone, without visiting each store.</p>
+            <p><span class="d-txt">For jewellers with more than one showroom, Clero connects every branch to one login. Owners can compare sales, stock and pending payments across shops from the counter computer or a phone, without visiting each store.</span><span class="m-txt">Every branch on one login, from counter or phone.</span></p>
           </div>
         </div>
       </div>
@@ -242,21 +413,21 @@
             <span class="post__media"><img src="assets/blogs/blog-why-rfid-ring-card.jpg" width="405" height="280" loading="lazy" alt="Handheld RFID reader picking up the RFID tag on a diamond ring displayed on a shop counter"></span>
             <span class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</span>
             <h3><a href="blog/why-rfid-is-important.html">Why RFID is important for jewellery shops</a></h3>
-            <p>Counting stock by hand takes hours, and a missing piece is often found days later. RFID lets your staff count a whole counter in minutes.</p>
+            <p class="m-hide">Counting stock by hand takes hours, and a missing piece is often found days later. RFID lets your staff count a whole counter in minutes.</p>
             <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
           </article>
           <article class="post">
             <span class="post__media"><img src="assets/blogs/blog-paper-register-card.jpg" width="405" height="280" loading="lazy" alt="Hand writing figures in a register while the other hand works a calculator"></span>
             <span class="eyebrow eyebrow--soft">Guides · 3 min read</span>
             <h3><a href="blog/paper-registers-to-clero.html">From paper registers to Clero: switching in days, not months</a></h3>
-            <p>Still on registers or Excel? What you need, how your stock and customer list move across, and what your first week with Clero looks like.</p>
+            <p class="m-hide">Still on registers or Excel? What you need, how your stock and customer list move across, and what your first week with Clero looks like.</p>
             <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
           </article>
           <article class="post">
             <span class="post__media"><img src="assets/blogs/blog-weekly-reports-card.jpg" width="405" height="280" loading="lazy" alt="Tablet showing a bar chart of monthly figures next to a notepad"></span>
             <span class="eyebrow eyebrow--soft">Guides · 3 min read</span>
             <h3><a href="blog/4-weekly-reports.html">4 reports every jeweller should check every week</a></h3>
-            <p>Stock, sales, GST and pending payments: a 15-minute weekly habit that shows where your shop really stands.</p>
+            <p class="m-hide">Stock, sales, GST and pending payments: a 15-minute weekly habit that shows where your shop really stands.</p>
             <span class="text-link" aria-hidden="true">Read article&nbsp; <span class="arr" aria-hidden="true">→</span></span>
           </article>
         </div>
@@ -265,8 +436,8 @@
 
     <!-- ============ FINAL CTA ============ -->
     <section class="cta" id="book-demo">
-      <h2 class="cta__title"><span>See your whole business in sync,</span> <span>every single day</span></h2>
-      <p class="cta__sub"><span>From the first bill of the morning to the last stock count at night,</span> <span>Clero keeps every counter and every shop up to date.</span></p>
+      <h2 class="cta__title"><span>Manage jewellery business</span> <span>with ease</span></h2>
+      <p class="cta__sub"><span class="d-txt"><span>From the first bill of the morning to the last stock count at night,</span> <span>Clero keeps every counter and every shop up to date.</span></span><span class="m-txt">Every counter and every shop, always up to date.</span></p>
       <div class="btn-row">
         <a class="btn btn--primary" href="contact.html#book-demo">Book a free demo</a>
       </div>
@@ -286,7 +457,7 @@
             <img src="assets/img/clero-icon-lg.png" width="117" height="117" alt="">
             <img src="assets/svg/clero-wordmark.svg" width="264" height="78" alt="">
           </a>
-          <p>Clero is an all-in-one jewellery ERP and billing software designed for jewellery retailers, diamond stores and multi-branch jewellery businesses across India.</p>
+          <p><span class="d-txt">Clero is an all-in-one jewellery ERP and billing software designed for jewellery retailers, diamond stores and multi-branch jewellery businesses across India.</span><span class="m-txt">All-in-one jewellery ERP and billing software for India.</span></p>
         </div>
         <nav class="footer__col" aria-label="Company">
           <h2>Company</h2>
@@ -317,7 +488,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=20261209"></script>
-  <script src="script.js"></script>
+  <script src="site.js?v=20261211"></script>
+  <script src="script.js?v=20261211"></script>
 </body>
 </html>
