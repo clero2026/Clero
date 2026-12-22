@@ -29,7 +29,7 @@
   color: var(--ink);
   text-wrap: balance;
 }
-.art-lead { font-size: 20px; line-height: 32px; color: var(--grey-2); }
+.art-lead { font-size: 20px; line-height: 30px; color: var(--grey-2); }
 
 .art-cover {
   width: min(960px, calc(100% - 2 * var(--pad)));
@@ -46,7 +46,7 @@
 .art-body {
   margin-top: 48px;
   font-size: 18px;
-  line-height: 30px;
+  line-height: 27px;
   color: #3A3D4D;
 }
 .art-body > * + * { margin-top: 20px; }
@@ -83,7 +83,7 @@
   content: "";
   position: absolute;
   left: 6px;
-  top: 12px;
+  top: 10px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -96,7 +96,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  font: 600 14px/30px var(--mono);
+  font: 600 14px/27px var(--mono);
   color: var(--orange-text);
 }
 
@@ -235,12 +235,12 @@
   .art-head { gap: 16px; }
   .art-back { margin-bottom: 8px; }
   .art-title { font-size: clamp(32px, 8.5vw, 40px); line-height: 1.13; letter-spacing: -0.6px; }
-  .art-lead { font-size: 17px; line-height: 28px; }
+  .art-lead { font-size: 17px; line-height: 26px; }
   .art-cover { margin-top: 36px; border-radius: 18px; }
-  .art-body { margin-top: 32px; font-size: 17px; line-height: 28px; }
+  .art-body { margin-top: 32px; font-size: 17px; line-height: 26px; }
   .art-body > h2 { margin-top: 44px; font-size: 26px; line-height: 32px; }
   .art-body ul > li::before { top: 11px; }
-  .art-body ol > li::before { line-height: 28px; }
+  .art-body ol > li::before { line-height: 26px; }
   .art-fig__frame { padding: 24px; }
   .art-note { padding: 22px 20px; }
   .art-body > .art-note { margin-top: 44px; }
