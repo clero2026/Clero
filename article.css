@@ -44,12 +44,14 @@
 
 /* ---------- Article body ---------- */
 .art-body {
-  margin-top: 64px;
+  margin-top: 48px;
   font-size: 18px;
   line-height: 30px;
   color: #3A3D4D;
 }
 .art-body > * + * { margin-top: 20px; }
+/* The intro opens the text column, right under the cover; a little more room before the first paragraph */
+.art-body > .art-lead + p { margin-top: 28px; }
 .art-body > h2 {
   margin-top: 56px;
   font: 300 32px/40px var(--display);
@@ -171,24 +173,34 @@
 .art-demo .btn { margin-top: 10px; }
 
 /* ---------- Wide layout: the article fills the same 1440px frame as the nav and footer ----------
-   Top row: title and intro beside the cover photo. Below: the text at reading width on the left and
-   the side panel on the right edge, staying in view while the page scrolls. */
+   Title on top, at most 800px wide. Below it one 800px column holds the cover photo, the intro and
+   the text, and the side panel sits on the right edge, staying in view while the page scrolls. */
 @media (min-width: 1101px) {
   .art-top,
   .art-main { width: min(1440px, calc(100% - 2 * var(--pad))); margin-inline: auto; }
-  .art-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 72px; }
   .art-top .art-head { width: auto; margin: 0; }
-  .art-top .art-cover { width: auto; margin: 0; }
+  /* Title as wide as the 800px column below it, narrower on smaller desktops (panel 360 + gap 72).
+     Its lines fill the width instead of evening out (balance made long titles look narrow). */
+  .art-top .art-title { max-width: min(800px, calc(100% - 432px)); text-wrap: pretty; }
   .art-main {
-    margin-top: 96px;
+    margin-top: 56px;
     display: grid;
-    grid-template-columns: minmax(0, 780px) minmax(300px, 360px);
+    grid-template-columns: minmax(0, 800px) minmax(300px, 360px);
     justify-content: space-between;
     align-items: start;
     column-gap: 72px;
   }
-  .art-main .art-body { width: auto; margin: 0; }
-  .art-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 112px; }
+  .art-main .art-cover { grid-column: 1; grid-row: 1; width: auto; margin: 0; }
+  .art-main .art-body { grid-column: 1; grid-row: 2; width: auto; margin: 48px 0 0; }
+  .art-aside {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 112px;
+  }
 }
 /* a short window can't hold the whole panel (up to ~750px with nine section links), so it scrolls with the page there */
 @media (min-width: 1101px) and (max-height: 880px) {
@@ -204,7 +216,7 @@
 .art-head > *, .art-cover { animation: intro-fade .6s ease-out var(--in, 0s) both; }
 .art-head > :nth-child(3) { --in: .08s; }
 .art-head > :nth-child(4) { --in: .2s; }
-.art-cover { --in: .32s; }
+.art-cover { --in: .2s; }
 @media (prefers-reduced-motion: no-preference) {
   .art-head > *, .art-cover { animation: intro .9s var(--ease-out) var(--in, 0s) both; }
   .nav__links a[aria-current="true"]::after { transform: scaleX(1); }
@@ -225,7 +237,7 @@
   .art-title { font-size: clamp(32px, 8.5vw, 40px); line-height: 1.13; letter-spacing: -0.6px; }
   .art-lead { font-size: 17px; line-height: 28px; }
   .art-cover { margin-top: 36px; border-radius: 18px; }
-  .art-body { margin-top: 44px; font-size: 17px; line-height: 28px; }
+  .art-body { margin-top: 32px; font-size: 17px; line-height: 28px; }
   .art-body > h2 { margin-top: 44px; font-size: 26px; line-height: 32px; }
   .art-body ul > li::before { top: 11px; }
   .art-body ol > li::before { line-height: 28px; }

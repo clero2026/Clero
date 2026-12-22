@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../blogs.css?v=20261222">
-  <link rel="stylesheet" href="../article.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222b">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,22 +46,23 @@
 
   <main>
     <article class="art">
-      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <!-- 1440px layout: title on top, then the cover, intro and text in one column beside a panel of section links (article.css) -->
       <div class="art-top">
         <header class="art-head">
           <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
           <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 2 min read</p>
-          <h1 class="art-title">5 everyday shop problems RFID solves</h1>
-          <p class="art-lead">Every jewellery shop knows these problems. Here are five that come up almost every day, and how RFID with Clero takes care of each one.</p>
+          <h1 class="art-title">5 everyday shop problems RFID&nbsp;solves</h1>
         </header>
+      </div>
+
+      <div class="art-main">
         <figure class="art-cover">
           <img src="../assets/blogs/blog-shop-problems.jpg" width="1622" height="1120" fetchpriority="high"
                alt="Jeweller leaning over his display counter, working through paperwork">
         </figure>
-      </div>
-
-      <div class="art-main">
         <div class="art-body">
+          <p class="art-lead">Every jewellery shop knows these problems. Here are five that come up almost every day, and how RFID with Clero takes care of each one.</p>
+
           <h2 id="the-daily-stock-count-takes-too-long">1. The daily stock count takes too long</h2>
           <p><strong>The problem.</strong> Lifting every piece, reading its tag and ticking a register can take hours. So the count gets done late, in a hurry, or not at all.</p>
           <p><strong>With RFID.</strong> Staff move the reader over each tray and every tagged piece is read at once. Clero compares the result with your stock list and shows what matches.</p>

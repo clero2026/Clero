@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../blogs.css?v=20261222">
-  <link rel="stylesheet" href="../article.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222b">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,22 +46,23 @@
 
   <main>
     <article class="art">
-      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <!-- 1440px layout: title on top, then the cover, intro and text in one column beside a panel of section links (article.css) -->
       <div class="art-top">
         <header class="art-head">
           <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
           <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
-          <h1 class="art-title">RFID or barcode: which is right for your shop?</h1>
-          <p class="art-lead">Both put the right piece on the bill without typing. The difference is how many pieces they read at once, and what that costs. This guide compares the two in plain terms and ends with a short checklist.</p>
+          <h1 class="art-title">RFID or barcode: which is right for your&nbsp;shop?</h1>
         </header>
+      </div>
+
+      <div class="art-main">
         <figure class="art-cover">
           <img src="../assets/blogs/blog-rfid-vs-barcode-chart.jpg" width="751" height="519" fetchpriority="high"
                alt="RFID vs barcode chart. Cost: RFID has a higher upfront cost for tags, readers and setup; barcode costs less with cheap labels and scanners. Speed: RFID is very fast and reads many items at once without line of sight; barcode is slower, one item at a time, and needs line of sight. Shop size: RFID suits medium to large or multi-location shops with more stock; barcode suits small shops or those starting out with a smaller range">
         </figure>
-      </div>
-
-      <div class="art-main">
         <div class="art-body">
+          <p class="art-lead">Both put the right piece on the bill without typing. The difference is how many pieces they read at once, and what that costs. This guide compares the two in plain terms and ends with a short checklist.</p>
+
           <h2 id="the-main-difference">The main difference</h2>
           <p>A barcode scanner reads one tag at a time, and it has to see the tag. An RFID reader picks up every tagged piece near it at once, even if a tag is turned over or tucked behind the piece.</p>
           <p>That one difference decides most of the rest.</p>

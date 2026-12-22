@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects (this file is read by Cloudflare, not served to visitors)
+
+# The 2027 software guide was replaced by the India comparison on 22 Dec 2026
+/blog/best-jewellery-inventory-management-software-2027       /blog/best-jewellery-inventory-management-software-india-2027  301
+/blog/best-jewellery-inventory-management-software-2027.html  /blog/best-jewellery-inventory-management-software-india-2027  301

@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../blogs.css?v=20261222">
-  <link rel="stylesheet" href="../article.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222b">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,22 +46,23 @@
 
   <main>
     <article class="art">
-      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <!-- 1440px layout: title on top, then the cover, intro and text in one column beside a panel of section links (article.css) -->
       <div class="art-top">
         <header class="art-head">
           <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
           <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
-          <h1 class="art-title">What is RFID? A simple guide for jewellers</h1>
-          <p class="art-lead">RFID is a small tag that a reader picks up by radio. Hold the reader near your stock and it knows which pieces are there, without anyone pointing a scanner at each tag. Here is what that means for a jewellery shop, in plain words.</p>
+          <h1 class="art-title">What is RFID? A simple guide for&nbsp;jewellers</h1>
         </header>
+      </div>
+
+      <div class="art-main">
         <figure class="art-cover">
           <img src="../assets/blogs/blog-what-is-rfid.jpg" width="710" height="490" fetchpriority="high"
                alt="Handheld RFID reader picking up the tags on gold pendants laid out on a counter tray">
         </figure>
-      </div>
-
-      <div class="art-main">
         <div class="art-body">
+          <p class="art-lead">RFID is a small tag that a reader picks up by radio. Hold the reader near your stock and it knows which pieces are there, without anyone pointing a scanner at each tag. Here is what that means for a jewellery shop, in plain words.</p>
+
           <h2 id="rfid-in-one-line">RFID in one line</h2>
           <p>RFID stands for Radio Frequency Identification. Each piece of jewellery gets a small tag with a tiny chip inside. A handheld reader sends out a weak radio signal, and every tag close by answers with its own number. That number tells the software exactly which piece it is.</p>
           <p>Think of it as a price tag that answers when asked. A normal tag has to be read with your eyes. A barcode has to be pointed at a scanner. An RFID tag only has to be near the reader.</p>

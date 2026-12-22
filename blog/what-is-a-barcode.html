@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../blogs.css?v=20261222">
-  <link rel="stylesheet" href="../article.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222b">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,22 +46,23 @@
 
   <main>
     <article class="art">
-      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <!-- 1440px layout: title on top, then the cover, intro and text in one column beside a panel of section links (article.css) -->
       <div class="art-top">
         <header class="art-head">
           <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
           <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
-          <h1 class="art-title">What is a barcode, and how does a jewellery shop use it?</h1>
-          <p class="art-lead">You see barcodes on almost everything you buy. In a jewellery shop, a small barcode on each piece’s tag lets your staff scan it at the counter, so weight, purity and price come up on the bill without anyone typing them.</p>
+          <h1 class="art-title">What is a barcode, and how does a jewellery shop use&nbsp;it?</h1>
         </header>
+      </div>
+
+      <div class="art-main">
         <figure class="art-cover">
           <img src="../assets/blogs/blog-what-is-a-barcode.jpg" width="1448" height="1000" fetchpriority="high"
                alt="Staff scanning the barcode tag on a gold bangle while the billing screen shows its weight and purity">
         </figure>
-      </div>
-
-      <div class="art-main">
         <div class="art-body">
+          <p class="art-lead">You see barcodes on almost everything you buy. In a jewellery shop, a small barcode on each piece’s tag lets your staff scan it at the counter, so weight, purity and price come up on the bill without anyone typing them.</p>
+
           <h2 id="a-barcode-simply-put">A barcode, simply put</h2>
           <p>A barcode is a printed pattern of black and white lines, or small squares in the case of a QR code. The pattern stands for a number. When a scanner shines its light on it, it reads that number in a moment.</p>
           <p>On its own, the number means nothing. It becomes useful because your software knows which piece carries which number.</p>
