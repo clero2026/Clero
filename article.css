@@ -75,6 +75,13 @@
 }
 .art-body a:hover { color: var(--orange-text); text-decoration-color: currentColor; }
 
+/* A button inside the text (e.g. "Explore Clero" under the Clero entry): keep the site's button look,
+   not the underlined text-link look that other links in the article get */
+.art-body > .art-cta { margin-top: 24px; }
+.art-body .art-cta a.btn,
+.art-body .art-cta a.btn:hover { color: #fff; text-decoration: none; }
+.art-body .art-cta a.btn { transition: background-color .2s, box-shadow .2s, transform .14s var(--ease-out); }
+
 /* Lists: coral dots, and numbered steps in the mono eyebrow face */
 .art-body ul,
 .art-body ol { display: flex; flex-direction: column; gap: 12px; }
