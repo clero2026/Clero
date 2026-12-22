@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,52 +46,72 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">Billing &amp; GST · 3 min read</p>
-        <h1 class="art-title">Your shop’s name on every bill: how small details build trust</h1>
-        <p class="art-lead">A bill is often the only thing a customer takes home besides the jewellery. A clear, branded bill tells them they were charged fairly, and it reminds them where they bought it. Here is what customers notice, and how Clero takes care of it.</p>
-      </header>
-
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-branded-invoice.jpg" width="1363" height="941" fetchpriority="high"
-             alt="Printed jewellery invoice with the shop’s logo, bill number, weight, purity and GST, next to a gold necklace set in a tray">
-      </figure>
-
-      <div class="art-body">
-        <h2>What customers look at on a jewellery bill</h2>
-        <ul>
-          <li><strong>Your shop’s name and logo</strong> at the top, so the bill is clearly yours.</li>
-          <li><strong>The weight and purity of each piece</strong>, such as 22KT, 12.400 g.</li>
-          <li><strong>The rate per gram and the making charges</strong>, shown separately instead of rolled into one number.</li>
-          <li><strong>GST, shown clearly.</strong> For a sale within your state, that is CGST 1.5% and SGST 1.5%, which make up the 3% GST on jewellery.</li>
-          <li><strong>What was paid and what is still due</strong>, if the customer is paying in parts.</li>
-        </ul>
-        <p>Many customers also match the purity on the bill with the BIS hallmark on the piece. When the two agree, they leave with confidence.</p>
-
-        <h2>Why a clear breakdown builds trust</h2>
-        <p>Doubts at the counter usually come from numbers the customer cannot see. When the bill shows weight, rate, making charges and GST line by line, there is nothing left to question. Customers come back to shops they trust, and they send their family and friends there too.</p>
-        <figure class="art-fig">
-          <img src="../assets/img/screen-billing.png" width="2246" height="1300" loading="lazy" alt="Clero tax invoice with the shop name, customer details, purity, weight, rate per gram, making charges, GST and total">
-          <figcaption>A Clero tax invoice: shop name and GSTIN, then each piece with its HSN code, purity, weight, rate per gram, making charges and amount, followed by GST and the total.</figcaption>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">Billing &amp; GST · 3 min read</p>
+          <h1 class="art-title">Your shop’s name on every bill: how small details build trust</h1>
+          <p class="art-lead">A bill is often the only thing a customer takes home besides the jewellery. A clear, branded bill tells them they were charged fairly, and it reminds them where they bought it. Here is what customers notice, and how Clero takes care of it.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-branded-invoice.jpg" width="1363" height="941" fetchpriority="high"
+               alt="Printed jewellery invoice with the shop’s logo, bill number, weight, purity and GST, next to a gold necklace set in a tray">
         </figure>
+      </div>
 
-        <h2>Your brand, set up once</h2>
-        <p>In Clero, you add your logo, shop details and GSTIN once, in Business Settings. After that, every bill carries them automatically, along with the invoice number, the date and the customer’s details. There is no extra work at the counter.</p>
-        <p>Each bill also ends with a short thank-you line and a note that all items sold are genuine and of stated purity.</p>
-
-        <h2>Printed or on WhatsApp</h2>
-        <p>Some customers want a printed bill in hand; many prefer it on their phone. Clero does both: print it at the counter, or send it as a PDF on WhatsApp in one tap.</p>
-        <p>A bill on WhatsApp is also a bill that does not get lost. When the customer needs it months later, it is right there in their chat, with your shop’s name on it.</p>
-
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="what-customers-look-at-on-a-jewellery-bill">What customers look at on a jewellery bill</h2>
           <ul>
-            <li>Your name and logo go on every bill, automatically.</li>
-            <li>A line-by-line breakdown of weight, purity, rate, making charges and GST leaves nothing to question.</li>
-            <li>Bills are printed at the counter or sent on WhatsApp, so they never get lost.</li>
+            <li><strong>Your shop’s name and logo</strong> at the top, so the bill is clearly yours.</li>
+            <li><strong>The weight and purity of each piece</strong>, such as 22KT, 12.400 g.</li>
+            <li><strong>The rate per gram and the making charges</strong>, shown separately instead of rolled into one number.</li>
+            <li><strong>GST, shown clearly.</strong> For a sale within your state, that is CGST 1.5% and SGST 1.5%, which make up the 3% GST on jewellery.</li>
+            <li><strong>What was paid and what is still due</strong>, if the customer is paying in parts.</li>
           </ul>
+          <p>Many customers also match the purity on the bill with the BIS hallmark on the piece. When the two agree, they leave with confidence.</p>
+
+          <h2 id="why-a-clear-breakdown-builds-trust">Why a clear breakdown builds trust</h2>
+          <p>Doubts at the counter usually come from numbers the customer cannot see. When the bill shows weight, rate, making charges and GST line by line, there is nothing left to question. Customers come back to shops they trust, and they send their family and friends there too.</p>
+          <figure class="art-fig">
+            <img src="../assets/img/screen-billing.png" width="2246" height="1300" loading="lazy" alt="Clero tax invoice with the shop name, customer details, purity, weight, rate per gram, making charges, GST and total">
+            <figcaption>A Clero tax invoice: shop name and GSTIN, then each piece with its HSN code, purity, weight, rate per gram, making charges and amount, followed by GST and the total.</figcaption>
+          </figure>
+
+          <h2 id="your-brand-set-up-once">Your brand, set up once</h2>
+          <p>In Clero, you add your logo, shop details and GSTIN once, in Business Settings. After that, every bill carries them automatically, along with the invoice number, the date and the customer’s details. There is no extra work at the counter.</p>
+          <p>Each bill also ends with a short thank-you line and a note that all items sold are genuine and of stated purity.</p>
+
+          <h2 id="printed-or-on-whatsapp">Printed or on WhatsApp</h2>
+          <p>Some customers want a printed bill in hand; many prefer it on their phone. Clero does both: print it at the counter, or send it as a PDF on WhatsApp in one tap.</p>
+          <p>A bill on WhatsApp is also a bill that does not get lost. When the customer needs it months later, it is right there in their chat, with your shop’s name on it.</p>
+
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>Your name and logo go on every bill, automatically.</li>
+              <li>A line-by-line breakdown of weight, purity, rate, making charges and GST leaves nothing to question.</li>
+              <li>Bills are printed at the counter or sent on WhatsApp, so they never get lost.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#what-customers-look-at-on-a-jewellery-bill">What customers look at on a jewellery bill</a></li>
+              <li><a href="#why-a-clear-breakdown-builds-trust">Why a clear breakdown builds trust</a></li>
+              <li><a href="#your-brand-set-up-once">Your brand, set up once</a></li>
+              <li><a href="#printed-or-on-whatsapp">Printed or on WhatsApp</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 

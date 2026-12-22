@@ -1,6 +1,13 @@
 /* Clero website – Blogs page (Figma "Blogs 234", node 1435:2540).
    Shared tokens, nav, CTA band and footer come from base.css. */
 
+/* ---------- Page width ----------
+   The blog pages (this list and every article, which also load this file) are wider than the rest of
+   the site: content up to 1440px instead of 1200px. The nav, CTA band and footer widen with it, so their
+   edges stay in line with the cards. Article text keeps its own 720px reading column (article.css). */
+.container { width: min(1440px, calc(100% - 2 * var(--pad))); }
+.nav__inner { padding-inline: max(var(--pad), calc((100% - 1440px) / 2)); }
+
 /* ---------- Featured article (1435:2492) ---------- */
 .featured { background: #fff; padding-top: 112px; padding-bottom: var(--sec); }
 .featured__inner {
@@ -10,9 +17,9 @@
   gap: 64px;
 }
 .featured__media {
-  flex: 0 1 720px;
+  flex: 0 1 60%; /* 720px of a 1200px row, 864px at the full 1440px */
   min-width: 0;
-  width: 720px;
+  width: 60%;
   border-radius: 24px;
 }
 .featured__img {

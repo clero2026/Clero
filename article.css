@@ -134,6 +134,67 @@
 .art-note li { color: var(--ink); }
 .art-note ul > li::before { background: var(--orange); }
 
+/* Section links land a little below the fixed nav (base.css already allows 80px for the nav itself) */
+.art-body > h2 { scroll-margin-top: 32px; }
+
+/* ---------- Side panel: section links + demo card (wide screens only) ---------- */
+.art-aside { display: none; }
+.art-toc { padding: 24px 24px 12px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.art-toc__title {
+  font: 600 13px/18px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--grey-2);
+}
+.art-toc ul { margin-top: 8px; }
+.art-toc li + li { border-top: 1px solid var(--line); }
+.art-toc a {
+  display: block;
+  padding: 10px 0;
+  font: 500 15px/22px var(--body);
+  color: var(--grey-2);
+  transition: color .2s;
+}
+.art-toc a:hover { color: var(--orange-text); }
+.art-toc a:focus-visible { border-radius: 6px; }
+.art-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--peach);
+}
+.art-demo__title { font: 300 26px/32px var(--display); letter-spacing: -0.4px; color: var(--ink); }
+.art-demo p:not(.art-demo__title) { font-size: 15px; line-height: 22px; color: var(--grey-2); }
+.art-demo .btn { margin-top: 10px; }
+
+/* ---------- Wide layout: the article fills the same 1440px frame as the nav and footer ----------
+   Top row: title and intro beside the cover photo. Below: the text at reading width on the left and
+   the side panel on the right edge, staying in view while the page scrolls. */
+@media (min-width: 1101px) {
+  .art-top,
+  .art-main { width: min(1440px, calc(100% - 2 * var(--pad))); margin-inline: auto; }
+  .art-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 72px; }
+  .art-top .art-head { width: auto; margin: 0; }
+  .art-top .art-cover { width: auto; margin: 0; }
+  .art-main {
+    margin-top: 96px;
+    display: grid;
+    grid-template-columns: minmax(0, 780px) minmax(300px, 360px);
+    justify-content: space-between;
+    align-items: start;
+    column-gap: 72px;
+  }
+  .art-main .art-body { width: auto; margin: 0; }
+  .art-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 112px; }
+}
+/* a short window can't hold the whole panel (up to ~750px with nine section links), so it scrolls with the page there */
+@media (min-width: 1101px) and (max-height: 880px) {
+  .art-aside { position: static; }
+}
+
 /* ---------- Keep reading ---------- */
 .related { background: var(--bg-soft); padding: calc(80px + var(--sec)) 0; }
 .related__inner { display: flex; flex-direction: column; gap: 48px; }

@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,77 +46,98 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
-        <h1 class="art-title">RFID or barcode: which is right for your shop?</h1>
-        <p class="art-lead">Both put the right piece on the bill without typing. The difference is how many pieces they read at once, and what that costs. This guide compares the two in plain terms and ends with a short checklist.</p>
-      </header>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
+          <h1 class="art-title">RFID or barcode: which is right for your shop?</h1>
+          <p class="art-lead">Both put the right piece on the bill without typing. The difference is how many pieces they read at once, and what that costs. This guide compares the two in plain terms and ends with a short checklist.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-rfid-vs-barcode-chart.jpg" width="751" height="519" fetchpriority="high"
+               alt="RFID vs barcode chart. Cost: RFID has a higher upfront cost for tags, readers and setup; barcode costs less with cheap labels and scanners. Speed: RFID is very fast and reads many items at once without line of sight; barcode is slower, one item at a time, and needs line of sight. Shop size: RFID suits medium to large or multi-location shops with more stock; barcode suits small shops or those starting out with a smaller range">
+        </figure>
+      </div>
 
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-rfid-vs-barcode-chart.jpg" width="751" height="519" fetchpriority="high"
-             alt="RFID vs barcode chart. Cost: RFID has a higher upfront cost for tags, readers and setup; barcode costs less with cheap labels and scanners. Speed: RFID is very fast and reads many items at once without line of sight; barcode is slower, one item at a time, and needs line of sight. Shop size: RFID suits medium to large or multi-location shops with more stock; barcode suits small shops or those starting out with a smaller range">
-      </figure>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="the-main-difference">The main difference</h2>
+          <p>A barcode scanner reads one tag at a time, and it has to see the tag. An RFID reader picks up every tagged piece near it at once, even if a tag is turned over or tucked behind the piece.</p>
+          <p>That one difference decides most of the rest.</p>
 
-      <div class="art-body">
-        <h2>The main difference</h2>
-        <p>A barcode scanner reads one tag at a time, and it has to see the tag. An RFID reader picks up every tagged piece near it at once, even if a tag is turned over or tucked behind the piece.</p>
-        <p>That one difference decides most of the rest.</p>
+          <div class="art-table-wrap">
+            <table class="art-table">
+              <caption class="visually-hidden">Barcode and RFID tags compared</caption>
+              <thead>
+                <tr><th scope="col"></th><th scope="col">Barcode</th><th scope="col">RFID</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">How it reads</th><td>One tag at a time; the scanner must see it</td><td>Many tags at once; no need to see them</td></tr>
+                <tr><th scope="row">Billing</th><td>Fast, piece by piece</td><td>Fast, a whole tray in one go</td></tr>
+                <tr><th scope="row">Daily stock count</th><td>Every piece is picked up and scanned</td><td>A full tray is read in seconds</td></tr>
+                <tr><th scope="row">Missing pieces</th><td>Found after a full manual count</td><td>Show up in the daily count</td></tr>
+                <tr><th scope="row">Tag cost</th><td>Very low, printed labels</td><td>Higher, each tag has a chip</td></tr>
+                <tr><th scope="row">Equipment</th><td>Barcode printer and scanner</td><td>RFID reader that pairs with a phone</td></tr>
+              </tbody>
+            </table>
+          </div>
 
-        <div class="art-table-wrap">
-          <table class="art-table">
-            <caption class="visually-hidden">Barcode and RFID tags compared</caption>
-            <thead>
-              <tr><th scope="col"></th><th scope="col">Barcode</th><th scope="col">RFID</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">How it reads</th><td>One tag at a time; the scanner must see it</td><td>Many tags at once; no need to see them</td></tr>
-              <tr><th scope="row">Billing</th><td>Fast, piece by piece</td><td>Fast, a whole tray in one go</td></tr>
-              <tr><th scope="row">Daily stock count</th><td>Every piece is picked up and scanned</td><td>A full tray is read in seconds</td></tr>
-              <tr><th scope="row">Missing pieces</th><td>Found after a full manual count</td><td>Show up in the daily count</td></tr>
-              <tr><th scope="row">Tag cost</th><td>Very low, printed labels</td><td>Higher, each tag has a chip</td></tr>
-              <tr><th scope="row">Equipment</th><td>Barcode printer and scanner</td><td>RFID reader that pairs with a phone</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>When barcode is enough</h2>
-        <p>Barcodes are a good choice if:</p>
-        <ul>
-          <li>Your stock is small enough to count by hand without trouble.</li>
-          <li>Your main goal is quick, correct bills at the counter.</li>
-          <li>You want the lowest cost per tag.</li>
-        </ul>
-
-        <h2>When RFID is worth it</h2>
-        <ul>
-          <li>Your daily stock count takes more than an hour, or keeps getting skipped.</li>
-          <li>You have many small pieces, like rings and earrings, that are easy to misplace.</li>
-          <li>You run more than one counter or shop and want stock checked every day.</li>
-          <li>You want to bill a whole tray in one go during the wedding season rush.</li>
-        </ul>
-
-        <h2>You don’t have to pick only one</h2>
-        <p>Some shops use both: barcodes on fast-selling, lower-value items, and RFID on higher-value pieces and display trays. Clero supports RFID tags and barcode scanning, so both kinds of tags sit in the same stock and end up on the same bills.</p>
-
-        <h2>A quick checklist</h2>
-        <p>Ask yourself four questions:</p>
-        <ol>
-          <li>How long does a full stock count take today?</li>
-          <li>How often is a missing piece noticed only days later?</li>
-          <li>How crowded does your billing counter get at busy times?</li>
-          <li>How many counters or shops need checking every day?</li>
-        </ol>
-        <p>If two or more of the answers worry you, RFID is worth a closer look. If not, barcodes will serve you well, and you can add RFID later.</p>
-
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
+          <h2 id="when-barcode-is-enough">When barcode is enough</h2>
+          <p>Barcodes are a good choice if:</p>
           <ul>
-            <li>Barcode: low cost, one piece at a time, great for billing.</li>
-            <li>RFID: many pieces at once, best for daily counts and larger stock.</li>
-            <li>Clero works with both, so you can start with one and add the other later.</li>
+            <li>Your stock is small enough to count by hand without trouble.</li>
+            <li>Your main goal is quick, correct bills at the counter.</li>
+            <li>You want the lowest cost per tag.</li>
           </ul>
+
+          <h2 id="when-rfid-is-worth-it">When RFID is worth it</h2>
+          <ul>
+            <li>Your daily stock count takes more than an hour, or keeps getting skipped.</li>
+            <li>You have many small pieces, like rings and earrings, that are easy to misplace.</li>
+            <li>You run more than one counter or shop and want stock checked every day.</li>
+            <li>You want to bill a whole tray in one go during the wedding season rush.</li>
+          </ul>
+
+          <h2 id="you-dont-have-to-pick-only-one">You don’t have to pick only one</h2>
+          <p>Some shops use both: barcodes on fast-selling, lower-value items, and RFID on higher-value pieces and display trays. Clero supports RFID tags and barcode scanning, so both kinds of tags sit in the same stock and end up on the same bills.</p>
+
+          <h2 id="a-quick-checklist">A quick checklist</h2>
+          <p>Ask yourself four questions:</p>
+          <ol>
+            <li>How long does a full stock count take today?</li>
+            <li>How often is a missing piece noticed only days later?</li>
+            <li>How crowded does your billing counter get at busy times?</li>
+            <li>How many counters or shops need checking every day?</li>
+          </ol>
+          <p>If two or more of the answers worry you, RFID is worth a closer look. If not, barcodes will serve you well, and you can add RFID later.</p>
+
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>Barcode: low cost, one piece at a time, great for billing.</li>
+              <li>RFID: many pieces at once, best for daily counts and larger stock.</li>
+              <li>Clero works with both, so you can start with one and add the other later.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#the-main-difference">The main difference</a></li>
+              <li><a href="#when-barcode-is-enough">When barcode is enough</a></li>
+              <li><a href="#when-rfid-is-worth-it">When RFID is worth it</a></li>
+              <li><a href="#you-dont-have-to-pick-only-one">You don’t have to pick only one</a></li>
+              <li><a href="#a-quick-checklist">A quick checklist</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 

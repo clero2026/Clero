@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,51 +46,74 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
-        <h1 class="art-title">Why RFID is important for jewellery shops</h1>
-        <p class="art-lead">Counting stock by hand takes hours, and a missing piece is often found days later. RFID lets your staff count a whole counter in minutes and tells you the same day if something is missing. Here is why that matters, in simple terms.</p>
-      </header>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
+          <h1 class="art-title">Why RFID is important for jewellery shops</h1>
+          <p class="art-lead">Counting stock by hand takes hours, and a missing piece is often found days later. RFID lets your staff count a whole counter in minutes and tells you the same day if something is missing. Here is why that matters, in simple terms.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-why-rfid-ring.jpg" width="1440" height="940" fetchpriority="high"
+               alt="Handheld RFID reader picking up the RFID tag on a diamond ring displayed on a shop counter">
+        </figure>
+      </div>
 
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-why-rfid-ring.jpg" width="1440" height="940" fetchpriority="high"
-             alt="Handheld RFID reader picking up the RFID tag on a diamond ring displayed on a shop counter">
-      </figure>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="your-stock-is-small-costly-and-easy-to-misplace">Your stock is small, costly and easy to misplace</h2>
+          <p>A jewellery shop holds a lot of value in a small space. A ring or a pair of earrings fits in a palm. Pieces move all day: out of the locker, onto trays, into customers’ hands and back again. Even with careful, honest staff, a piece ends up in the wrong tray or is left in a drawer.</p>
+          <p>That is why the daily stock check matters so much. And it is also why it so often gets rushed or skipped: done by hand, it simply takes too long.</p>
 
-      <div class="art-body">
-        <h2>Your stock is small, costly and easy to misplace</h2>
-        <p>A jewellery shop holds a lot of value in a small space. A ring or a pair of earrings fits in a palm. Pieces move all day: out of the locker, onto trays, into customers’ hands and back again. Even with careful, honest staff, a piece ends up in the wrong tray or is left in a drawer.</p>
-        <p>That is why the daily stock check matters so much. And it is also why it so often gets rushed or skipped: done by hand, it simply takes too long.</p>
+          <h2 id="count-a-whole-counter-in-minutes">1. Count a whole counter in minutes</h2>
+          <p>With a register, someone lifts every piece, reads its tag and ticks it off. With RFID, your staff move a handheld reader over the tray and every tagged piece is read at once. Clero then matches what was read against your stock list, piece by piece.</p>
+          <p>What used to take hours becomes a short routine you can run every morning and every evening.</p>
 
-        <h2>1. Count a whole counter in minutes</h2>
-        <p>With a register, someone lifts every piece, reads its tag and ticks it off. With RFID, your staff move a handheld reader over the tray and every tagged piece is read at once. Clero then matches what was read against your stock list, piece by piece.</p>
-        <p>What used to take hours becomes a short routine you can run every morning and every evening.</p>
+          <h2 id="know-about-a-missing-piece-the-same-day">2. Know about a missing piece the same day</h2>
+          <p>When counting is quick, it gets done every day. So if a piece is missing, you find out the same day, while everyone still remembers who showed it and to whom, not weeks later at the month-end audit.</p>
 
-        <h2>2. Know about a missing piece the same day</h2>
-        <p>When counting is quick, it gets done every day. So if a piece is missing, you find out the same day, while everyone still remembers who showed it and to whom, not weeks later at the month-end audit.</p>
+          <h2 id="bill-faster-on-busy-days">3. Bill faster on busy days</h2>
+          <p>Put the chosen pieces on the reader and the GST bill builds itself, with today’s gold rate. Nobody types weights from tags. In the wedding season, that means shorter queues at the counter and fewer mistakes under pressure.</p>
 
-        <h2>3. Bill faster on busy days</h2>
-        <p>Put the chosen pieces on the reader and the GST bill builds itself, with today’s gold rate. Nobody types weights from tags. In the wedding season, that means shorter queues at the counter and fewer mistakes under pressure.</p>
+          <h2 id="fewer-mistakes-less-stock-mismatch">4. Fewer mistakes, less stock mismatch</h2>
+          <p>In Clero, every tag is linked to one piece, with its gross weight, net weight, purity, stones and making charges. Because the bill takes these details from the piece’s record and not from someone’s handwriting, your bills and your stock always tell the same story.</p>
 
-        <h2>4. Fewer mistakes, less stock mismatch</h2>
-        <p>In Clero, every tag is linked to one piece, with its gross weight, net weight, purity, stones and making charges. Because the bill takes these details from the piece’s record and not from someone’s handwriting, your bills and your stock always tell the same story.</p>
+          <h2 id="check-every-shop-from-your-phone">5. Check every shop from your phone</h2>
+          <p>If you run more than one shop, each one can count its own stock with RFID, and you see the stock of every shop together on your phone. No more calling each counter to ask what is there.</p>
 
-        <h2>5. Check every shop from your phone</h2>
-        <p>If you run more than one shop, each one can count its own stock with RFID, and you see the stock of every shop together on your phone. No more calling each counter to ask what is there.</p>
+          <h2 id="is-rfid-hard-to-start">Is RFID hard to start?</h2>
+          <p>No. Clero works with your existing RFID machine, your computer and your phone. The Clero team moves your data across and trains your staff for up to a week. You tag and link your current stock once; after that, new pieces are tagged as they arrive.</p>
+          <p>New to the idea? Start with <a href="what-is-rfid.html">What is RFID? A simple guide for jewellers</a>.</p>
 
-        <h2>Is RFID hard to start?</h2>
-        <p>No. Clero works with your existing RFID machine, your computer and your phone. The Clero team moves your data across and trains your staff for up to a week. You tag and link your current stock once; after that, new pieces are tagged as they arrive.</p>
-        <p>New to the idea? Start with <a href="what-is-rfid.html">What is RFID? A simple guide for jewellers</a>.</p>
-
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
-          <ul>
-            <li>Daily stock counts take minutes instead of hours.</li>
-            <li>A missing piece is noticed the same day.</li>
-            <li>Bills are faster and correct, and every shop’s stock is on your phone.</li>
-          </ul>
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>Daily stock counts take minutes instead of hours.</li>
+              <li>A missing piece is noticed the same day.</li>
+              <li>Bills are faster and correct, and every shop’s stock is on your phone.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#your-stock-is-small-costly-and-easy-to-misplace">Your stock is small, costly and easy to misplace</a></li>
+              <li><a href="#count-a-whole-counter-in-minutes">1. Count a whole counter in minutes</a></li>
+              <li><a href="#know-about-a-missing-piece-the-same-day">2. Know about a missing piece the same day</a></li>
+              <li><a href="#bill-faster-on-busy-days">3. Bill faster on busy days</a></li>
+              <li><a href="#fewer-mistakes-less-stock-mismatch">4. Fewer mistakes, less stock mismatch</a></li>
+              <li><a href="#check-every-shop-from-your-phone">5. Check every shop from your phone</a></li>
+              <li><a href="#is-rfid-hard-to-start">Is RFID hard to start?</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 

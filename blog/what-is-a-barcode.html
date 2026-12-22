@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,61 +46,82 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
-        <h1 class="art-title">What is a barcode, and how does a jewellery shop use it?</h1>
-        <p class="art-lead">You see barcodes on almost everything you buy. In a jewellery shop, a small barcode on each piece’s tag lets your staff scan it at the counter, so weight, purity and price come up on the bill without anyone typing them.</p>
-      </header>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
+          <h1 class="art-title">What is a barcode, and how does a jewellery shop use it?</h1>
+          <p class="art-lead">You see barcodes on almost everything you buy. In a jewellery shop, a small barcode on each piece’s tag lets your staff scan it at the counter, so weight, purity and price come up on the bill without anyone typing them.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-what-is-a-barcode.jpg" width="1448" height="1000" fetchpriority="high"
+               alt="Staff scanning the barcode tag on a gold bangle while the billing screen shows its weight and purity">
+        </figure>
+      </div>
 
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-what-is-a-barcode.jpg" width="1448" height="1000" fetchpriority="high"
-             alt="Staff scanning the barcode tag on a gold bangle while the billing screen shows its weight and purity">
-      </figure>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="a-barcode-simply-put">A barcode, simply put</h2>
+          <p>A barcode is a printed pattern of black and white lines, or small squares in the case of a QR code. The pattern stands for a number. When a scanner shines its light on it, it reads that number in a moment.</p>
+          <p>On its own, the number means nothing. It becomes useful because your software knows which piece carries which number.</p>
 
-      <div class="art-body">
-        <h2>A barcode, simply put</h2>
-        <p>A barcode is a printed pattern of black and white lines, or small squares in the case of a QR code. The pattern stands for a number. When a scanner shines its light on it, it reads that number in a moment.</p>
-        <p>On its own, the number means nothing. It becomes useful because your software knows which piece carries which number.</p>
-
-        <h2>What goes on a jewellery barcode tag</h2>
-        <p>Besides the barcode itself, a jewellery tag usually shows a few details your staff can read at a glance:</p>
-        <ul>
-          <li>The item code, which is the number inside the barcode.</li>
-          <li>Gross weight and net weight.</li>
-          <li>Purity, such as 22KT (916) or 18KT (750).</li>
-          <li>Stone details, if the piece has any.</li>
-        </ul>
-        <p>The full record stays in the software. In Clero, tags are handled from the Barcode Tags section, so each tag stays matched to its piece.</p>
-
-        <h2>How the counter uses it</h2>
-        <ol>
-          <li>The customer picks a piece.</li>
-          <li>Your staff scan its tag.</li>
-          <li>The piece appears on the bill with its weight, purity and making charges, and Clero applies today’s gold rate.</li>
-          <li>GST is added, and the bill is ready to print or to send on WhatsApp.</li>
-        </ol>
-        <p>No calculator, no copying numbers from the tag, and no wrong figures typed in a hurry when the shop is busy.</p>
-
-        <h2>Where else barcodes help</h2>
-        <ul>
-          <li><strong>Adding new stock.</strong> Each new piece gets its own tag and record as soon as it arrives.</li>
-          <li><strong>Finding a piece.</strong> Scan any tag to see its record at once: weight, purity, and whether it is in stock, on hold or sold.</li>
-          <li><strong>Stock checks.</strong> Scan pieces one by one and tick them off against your stock list.</li>
-        </ul>
-
-        <h2>The one limit of barcodes</h2>
-        <p>A scanner reads one tag at a time, and it has to see the tag. For billing, that is perfectly fine. For counting a full counter, it means picking up every piece. If your daily stock count takes too long, that is where RFID helps.</p>
-        <p>Not sure which suits you? Read <a href="rfid-or-barcode.html">RFID or barcode: which is right for your shop?</a></p>
-
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
+          <h2 id="what-goes-on-a-jewellery-barcode-tag">What goes on a jewellery barcode tag</h2>
+          <p>Besides the barcode itself, a jewellery tag usually shows a few details your staff can read at a glance:</p>
           <ul>
-            <li>A barcode is a printed number that a scanner reads in a moment.</li>
-            <li>Scanning at the counter puts the right weight and purity on the bill.</li>
-            <li>Barcodes are low-cost and simple, but they read one piece at a time.</li>
+            <li>The item code, which is the number inside the barcode.</li>
+            <li>Gross weight and net weight.</li>
+            <li>Purity, such as 22KT (916) or 18KT (750).</li>
+            <li>Stone details, if the piece has any.</li>
           </ul>
+          <p>The full record stays in the software. In Clero, tags are handled from the Barcode Tags section, so each tag stays matched to its piece.</p>
+
+          <h2 id="how-the-counter-uses-it">How the counter uses it</h2>
+          <ol>
+            <li>The customer picks a piece.</li>
+            <li>Your staff scan its tag.</li>
+            <li>The piece appears on the bill with its weight, purity and making charges, and Clero applies today’s gold rate.</li>
+            <li>GST is added, and the bill is ready to print or to send on WhatsApp.</li>
+          </ol>
+          <p>No calculator, no copying numbers from the tag, and no wrong figures typed in a hurry when the shop is busy.</p>
+
+          <h2 id="where-else-barcodes-help">Where else barcodes help</h2>
+          <ul>
+            <li><strong>Adding new stock.</strong> Each new piece gets its own tag and record as soon as it arrives.</li>
+            <li><strong>Finding a piece.</strong> Scan any tag to see its record at once: weight, purity, and whether it is in stock, on hold or sold.</li>
+            <li><strong>Stock checks.</strong> Scan pieces one by one and tick them off against your stock list.</li>
+          </ul>
+
+          <h2 id="the-one-limit-of-barcodes">The one limit of barcodes</h2>
+          <p>A scanner reads one tag at a time, and it has to see the tag. For billing, that is perfectly fine. For counting a full counter, it means picking up every piece. If your daily stock count takes too long, that is where RFID helps.</p>
+          <p>Not sure which suits you? Read <a href="rfid-or-barcode.html">RFID or barcode: which is right for your shop?</a></p>
+
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>A barcode is a printed number that a scanner reads in a moment.</li>
+              <li>Scanning at the counter puts the right weight and purity on the bill.</li>
+              <li>Barcodes are low-cost and simple, but they read one piece at a time.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#a-barcode-simply-put">A barcode, simply put</a></li>
+              <li><a href="#what-goes-on-a-jewellery-barcode-tag">What goes on a jewellery barcode tag</a></li>
+              <li><a href="#how-the-counter-uses-it">How the counter uses it</a></li>
+              <li><a href="#where-else-barcodes-help">Where else barcodes help</a></li>
+              <li><a href="#the-one-limit-of-barcodes">The one limit of barcodes</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 

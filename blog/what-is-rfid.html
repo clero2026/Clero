@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,71 +46,93 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
-        <h1 class="art-title">What is RFID? A simple guide for jewellers</h1>
-        <p class="art-lead">RFID is a small tag that a reader picks up by radio. Hold the reader near your stock and it knows which pieces are there, without anyone pointing a scanner at each tag. Here is what that means for a jewellery shop, in plain words.</p>
-      </header>
-
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-what-is-rfid.jpg" width="710" height="490" fetchpriority="high"
-             alt="Handheld RFID reader picking up the tags on gold pendants laid out on a counter tray">
-      </figure>
-
-      <div class="art-body">
-        <h2>RFID in one line</h2>
-        <p>RFID stands for Radio Frequency Identification. Each piece of jewellery gets a small tag with a tiny chip inside. A handheld reader sends out a weak radio signal, and every tag close by answers with its own number. That number tells the software exactly which piece it is.</p>
-        <p>Think of it as a price tag that answers when asked. A normal tag has to be read with your eyes. A barcode has to be pointed at a scanner. An RFID tag only has to be near the reader.</p>
-
-        <h2>What is inside an RFID tag?</h2>
-        <p>Very little. A jewellery RFID tag is a thin label or small hang tag with:</p>
-        <ul>
-          <li>A tiny chip that holds one unique number.</li>
-          <li>A small antenna, printed or coiled inside the label.</li>
-          <li>No battery. The tag takes its power from the reader’s signal, so it never needs charging.</li>
-        </ul>
-        <p>The tag hangs from the piece like the tags you already use. The jewellery itself is not changed in any way.</p>
-
-        <h2>How does the reader work?</h2>
-        <p>The reader is a pocket-sized device. Jewellery shops use high-frequency (HF) RFID at 13.56 MHz, which reads small tags from close by. That is exactly what you want at a counter: the reader picks up the tray in front of it, not the whole shop.</p>
-        <figure class="art-fig art-fig--product">
-          <div class="art-fig__frame"><img src="../assets/img/rfid-reader.png" width="636" height="800" loading="lazy" alt="Handheld HF RFID reader for jewellery stock checks"></div>
-          <figcaption>A handheld HF RFID reader. It pairs with a phone over Bluetooth, so staff can walk the counter with it.</figcaption>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 3 min read</p>
+          <h1 class="art-title">What is RFID? A simple guide for jewellers</h1>
+          <p class="art-lead">RFID is a small tag that a reader picks up by radio. Hold the reader near your stock and it knows which pieces are there, without anyone pointing a scanner at each tag. Here is what that means for a jewellery shop, in plain words.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-what-is-rfid.jpg" width="710" height="490" fetchpriority="high"
+               alt="Handheld RFID reader picking up the tags on gold pendants laid out on a counter tray">
         </figure>
-        <p>The reader connects to a phone or tablet over Bluetooth. Your staff move it over a tray, and the phone shows every piece the reader has picked up.</p>
+      </div>
 
-        <h2>How a tag gets linked to a piece</h2>
-        <p>A tag on its own is just a number. It becomes useful once it is linked to a piece in your stock. In Clero, you do this once, when the piece is added:</p>
-        <ol>
-          <li>Add the piece to stock with its weight, purity, stones and making charges.</li>
-          <li>Attach an RFID tag to it.</li>
-          <li>Link the tag to the piece in Clero’s RFID Linking section.</li>
-        </ol>
-        <p>From then on, whenever the reader picks up that tag, Clero knows which piece it is, what it weighs, and whether it is in stock, on hold or sold.</p>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="rfid-in-one-line">RFID in one line</h2>
+          <p>RFID stands for Radio Frequency Identification. Each piece of jewellery gets a small tag with a tiny chip inside. A handheld reader sends out a weak radio signal, and every tag close by answers with its own number. That number tells the software exactly which piece it is.</p>
+          <p>Think of it as a price tag that answers when asked. A normal tag has to be read with your eyes. A barcode has to be pointed at a scanner. An RFID tag only has to be near the reader.</p>
 
-        <h2>What RFID does for your shop</h2>
-        <ul>
-          <li><strong>Faster stock checks.</strong> Count a full tray in seconds instead of lifting every piece.</li>
-          <li><strong>Missing pieces show up sooner.</strong> Pieces that should be on the tray but were not read stand out at once.</li>
-          <li><strong>Faster bills.</strong> Put the pieces on the reader and the bill fills in by itself, with today’s gold rate.</li>
-          <li><strong>Fewer mistakes.</strong> Weight and purity come from your stock records, not from handwriting.</li>
-        </ul>
-
-        <h2>Questions jewellers often ask</h2>
-        <h3>Does RFID harm the jewellery?</h3>
-        <p>No. The tag is attached to the piece, not built into it, and the reader uses the same kind of low-power radio as a contactless payment card.</p>
-        <h3>Do I need new computers?</h3>
-        <p>No. Clero works with your existing RFID machine, your computer and your phone.</p>
-
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
+          <h2 id="what-is-inside-an-rfid-tag">What is inside an RFID tag?</h2>
+          <p>Very little. A jewellery RFID tag is a thin label or small hang tag with:</p>
           <ul>
-            <li>RFID is a tag that answers a reader by radio.</li>
-            <li>The tag has no battery and does not change the jewellery.</li>
-            <li>In Clero, each tag is linked to one piece, so a quick read tells you exactly what is on the counter.</li>
+            <li>A tiny chip that holds one unique number.</li>
+            <li>A small antenna, printed or coiled inside the label.</li>
+            <li>No battery. The tag takes its power from the reader’s signal, so it never needs charging.</li>
           </ul>
+          <p>The tag hangs from the piece like the tags you already use. The jewellery itself is not changed in any way.</p>
+
+          <h2 id="how-does-the-reader-work">How does the reader work?</h2>
+          <p>The reader is a pocket-sized device. Jewellery shops use high-frequency (HF) RFID at 13.56 MHz, which reads small tags from close by. That is exactly what you want at a counter: the reader picks up the tray in front of it, not the whole shop.</p>
+          <figure class="art-fig art-fig--product">
+            <div class="art-fig__frame"><img src="../assets/img/rfid-reader.png" width="636" height="800" loading="lazy" alt="Handheld HF RFID reader for jewellery stock checks"></div>
+            <figcaption>A handheld HF RFID reader. It pairs with a phone over Bluetooth, so staff can walk the counter with it.</figcaption>
+          </figure>
+          <p>The reader connects to a phone or tablet over Bluetooth. Your staff move it over a tray, and the phone shows every piece the reader has picked up.</p>
+
+          <h2 id="how-a-tag-gets-linked-to-a-piece">How a tag gets linked to a piece</h2>
+          <p>A tag on its own is just a number. It becomes useful once it is linked to a piece in your stock. In Clero, you do this once, when the piece is added:</p>
+          <ol>
+            <li>Add the piece to stock with its weight, purity, stones and making charges.</li>
+            <li>Attach an RFID tag to it.</li>
+            <li>Link the tag to the piece in Clero’s RFID Linking section.</li>
+          </ol>
+          <p>From then on, whenever the reader picks up that tag, Clero knows which piece it is, what it weighs, and whether it is in stock, on hold or sold.</p>
+
+          <h2 id="what-rfid-does-for-your-shop">What RFID does for your shop</h2>
+          <ul>
+            <li><strong>Faster stock checks.</strong> Count a full tray in seconds instead of lifting every piece.</li>
+            <li><strong>Missing pieces show up sooner.</strong> Pieces that should be on the tray but were not read stand out at once.</li>
+            <li><strong>Faster bills.</strong> Put the pieces on the reader and the bill fills in by itself, with today’s gold rate.</li>
+            <li><strong>Fewer mistakes.</strong> Weight and purity come from your stock records, not from handwriting.</li>
+          </ul>
+
+          <h2 id="questions-jewellers-often-ask">Questions jewellers often ask</h2>
+          <h3>Does RFID harm the jewellery?</h3>
+          <p>No. The tag is attached to the piece, not built into it, and the reader uses the same kind of low-power radio as a contactless payment card.</p>
+          <h3>Do I need new computers?</h3>
+          <p>No. Clero works with your existing RFID machine, your computer and your phone.</p>
+
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>RFID is a tag that answers a reader by radio.</li>
+              <li>The tag has no battery and does not change the jewellery.</li>
+              <li>In Clero, each tag is linked to one piece, so a quick read tells you exactly what is on the counter.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#rfid-in-one-line">RFID in one line</a></li>
+              <li><a href="#what-is-inside-an-rfid-tag">What is inside an RFID tag?</a></li>
+              <li><a href="#how-does-the-reader-work">How does the reader work?</a></li>
+              <li><a href="#how-a-tag-gets-linked-to-a-piece">How a tag gets linked to a piece</a></li>
+              <li><a href="#what-rfid-does-for-your-shop">What RFID does for your shop</a></li>
+              <li><a href="#questions-jewellers-often-ask">Questions jewellers often ask</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 

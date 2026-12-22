@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,49 +46,70 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 2 min read</p>
-        <h1 class="art-title">5 everyday shop problems RFID solves</h1>
-        <p class="art-lead">Every jewellery shop knows these problems. Here are five that come up almost every day, and how RFID with Clero takes care of each one.</p>
-      </header>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">RFID &amp; barcode · 2 min read</p>
+          <h1 class="art-title">5 everyday shop problems RFID solves</h1>
+          <p class="art-lead">Every jewellery shop knows these problems. Here are five that come up almost every day, and how RFID with Clero takes care of each one.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-shop-problems.jpg" width="1622" height="1120" fetchpriority="high"
+               alt="Jeweller leaning over his display counter, working through paperwork">
+        </figure>
+      </div>
 
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-shop-problems.jpg" width="1622" height="1120" fetchpriority="high"
-             alt="Jeweller leaning over his display counter, working through paperwork">
-      </figure>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="the-daily-stock-count-takes-too-long">1. The daily stock count takes too long</h2>
+          <p><strong>The problem.</strong> Lifting every piece, reading its tag and ticking a register can take hours. So the count gets done late, in a hurry, or not at all.</p>
+          <p><strong>With RFID.</strong> Staff move the reader over each tray and every tagged piece is read at once. Clero compares the result with your stock list and shows what matches.</p>
 
-      <div class="art-body">
-        <h2>1. The daily stock count takes too long</h2>
-        <p><strong>The problem.</strong> Lifting every piece, reading its tag and ticking a register can take hours. So the count gets done late, in a hurry, or not at all.</p>
-        <p><strong>With RFID.</strong> Staff move the reader over each tray and every tagged piece is read at once. Clero compares the result with your stock list and shows what matches.</p>
+          <h2 id="a-piece-goes-missing-and-nobody-notices">2. A piece goes missing and nobody notices</h2>
+          <p><strong>The problem.</strong> Without a daily count, a missing ring may only be noticed at the monthly audit, when it is much harder to trace.</p>
+          <p><strong>With RFID.</strong> Because the count is quick, it happens every day. Pieces that should be on the tray but were not read stand out straight away, so you can look for them while the day is still fresh.</p>
 
-        <h2>2. A piece goes missing and nobody notices</h2>
-        <p><strong>The problem.</strong> Without a daily count, a missing ring may only be noticed at the monthly audit, when it is much harder to trace.</p>
-        <p><strong>With RFID.</strong> Because the count is quick, it happens every day. Pieces that should be on the tray but were not read stand out straight away, so you can look for them while the day is still fresh.</p>
+          <h2 id="the-weight-on-the-tag-is-wrong">3. The weight on the tag is wrong</h2>
+          <p><strong>The problem.</strong> Handwritten tags get smudged, copied wrongly or swapped between pieces. A wrong weight means a wrong bill.</p>
+          <p><strong>With RFID.</strong> Each tag is linked to the piece’s record in Clero. The bill uses the weight and purity saved when the piece was added to stock, not whatever someone copies from a label.</p>
 
-        <h2>3. The weight on the tag is wrong</h2>
-        <p><strong>The problem.</strong> Handwritten tags get smudged, copied wrongly or swapped between pieces. A wrong weight means a wrong bill.</p>
-        <p><strong>With RFID.</strong> Each tag is linked to the piece’s record in Clero. The bill uses the weight and purity saved when the piece was added to stock, not whatever someone copies from a label.</p>
+          <h2 id="the-billing-counter-gets-crowded">4. The billing counter gets crowded</h2>
+          <p><strong>The problem.</strong> In the wedding season, every bill means looking up weights, checking the day’s rate and adding GST by hand while customers wait.</p>
+          <p><strong>With RFID.</strong> Put the chosen pieces on the reader and the bill builds itself, with today’s gold rate and GST, ready to print or send on WhatsApp.</p>
 
-        <h2>4. The billing counter gets crowded</h2>
-        <p><strong>The problem.</strong> In the wedding season, every bill means looking up weights, checking the day’s rate and adding GST by hand while customers wait.</p>
-        <p><strong>With RFID.</strong> Put the chosen pieces on the reader and the bill builds itself, with today’s gold rate and GST, ready to print or send on WhatsApp.</p>
+          <h2 id="checking-stock-across-branches">5. Checking stock across branches</h2>
+          <p><strong>The problem.</strong> With two or three shops, knowing what is where means phone calls and waiting for someone to go and check.</p>
+          <p><strong>With RFID.</strong> Each shop counts its own stock quickly, and you see the stock of every shop in one place on your phone.</p>
 
-        <h2>5. Checking stock across branches</h2>
-        <p><strong>The problem.</strong> With two or three shops, knowing what is where means phone calls and waiting for someone to go and check.</p>
-        <p><strong>With RFID.</strong> Each shop counts its own stock quickly, and you see the stock of every shop in one place on your phone.</p>
+          <p>Wondering whether you need RFID or whether barcodes are enough? Read <a href="rfid-or-barcode.html">RFID or barcode: which is right for your shop?</a></p>
 
-        <p>Wondering whether you need RFID or whether barcodes are enough? Read <a href="rfid-or-barcode.html">RFID or barcode: which is right for your shop?</a></p>
-
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
-          <ul>
-            <li>Counting, finding, billing and checking branches all get quicker.</li>
-            <li>Weights come from your records, not from handwriting.</li>
-            <li>Problems that used to surface at month end now surface the same day.</li>
-          </ul>
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>Counting, finding, billing and checking branches all get quicker.</li>
+              <li>Weights come from your records, not from handwriting.</li>
+              <li>Problems that used to surface at month end now surface the same day.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#the-daily-stock-count-takes-too-long">1. The daily stock count takes too long</a></li>
+              <li><a href="#a-piece-goes-missing-and-nobody-notices">2. A piece goes missing and nobody notices</a></li>
+              <li><a href="#the-weight-on-the-tag-is-wrong">3. The weight on the tag is wrong</a></li>
+              <li><a href="#the-billing-counter-gets-crowded">4. The billing counter gets crowded</a></li>
+              <li><a href="#checking-stock-across-branches">5. Checking stock across branches</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 

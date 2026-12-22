@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,62 +46,83 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">Inventory · 3 min read</p>
-        <h1 class="art-title">Every piece tracked to the gram: why it matters</h1>
-        <p class="art-lead">In most shops, a little rounding here and there does not matter. In a jewellery shop, it adds up to real money. Here is why weight-level tracking matters, and how Clero keeps each piece’s weight and purity right, from the day it enters stock to the day it is billed.</p>
-      </header>
-
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-weighing-scale.jpg" width="1622" height="1120" fetchpriority="high"
-             alt="Brass balance scale with two weighing pans on a wooden shelf">
-      </figure>
-
-      <div class="art-body">
-        <h2>Small differences add up</h2>
-        <p>Imagine every tag in your shop is off by just 0.05 grams: a rounding here, a misread digit there. Across 1,000 pieces, that is 50 grams of gold that nobody can account for. At today’s gold rates, that is several lakh rupees, lost quietly.</p>
-
-        <h2>Gross weight, net weight and purity, simply</h2>
-        <ul>
-          <li><strong>Gross weight</strong> is the whole piece on the scale, including stones, beads or anything else attached.</li>
-          <li><strong>Net weight</strong> is the metal alone. This is the weight the gold rate is charged on.</li>
-          <li><strong>Purity</strong> tells you how much of the metal is pure gold, written as karat and fineness, such as 22KT (916) or 18KT (750).</li>
-          <li><strong>Stones</strong> are recorded separately, by weight in carats.</li>
-        </ul>
-        <p>If any one of these is wrong, the bill is wrong.</p>
-
-        <h2>Where weight goes wrong</h2>
-        <ul>
-          <li>A handwritten tag is copied wrongly into the register.</li>
-          <li>Gross weight is entered where net weight should be.</li>
-          <li>A piece is repaired or resized, but its record is never updated.</li>
-          <li>The bill is worked out on a calculator with a rounded figure.</li>
-        </ul>
-
-        <h2>How Clero keeps the numbers right</h2>
-        <ol>
-          <li><strong>Entered once, at stock entry.</strong> When a piece is added, its gross weight, net weight, purity, stones and making charges are saved against its own item code.</li>
-          <li><strong>Carried by the tag.</strong> The piece’s tag points to that record, so nobody copies weights by hand again.</li>
-          <li><strong>Used on the bill.</strong> At billing, Clero takes the weight and purity from the record and applies today’s rate per gram from your Mastersheet.</li>
-          <li><strong>Followed until it is sold.</strong> Every piece shows whether it is available, on hold or sold, so your stock report always gives the true picture.</li>
-        </ol>
-        <figure class="art-fig">
-          <img src="../assets/img/screen-inventory.png" width="2246" height="1300" loading="lazy" alt="Clero inventory list showing each piece’s item code, stones, metal, purity, net weight and status">
-          <figcaption>Clero’s inventory: every piece with its item code, stones, metal, purity and net weight, and whether it is available, on hold or sold.</figcaption>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">Inventory · 3 min read</p>
+          <h1 class="art-title">Every piece tracked to the gram: why it matters</h1>
+          <p class="art-lead">In most shops, a little rounding here and there does not matter. In a jewellery shop, it adds up to real money. Here is why weight-level tracking matters, and how Clero keeps each piece’s weight and purity right, from the day it enters stock to the day it is billed.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-weighing-scale.jpg" width="1622" height="1120" fetchpriority="high"
+               alt="Brass balance scale with two weighing pans on a wooden shelf">
         </figure>
+      </div>
 
-        <h2>No RFID needed</h2>
-        <p>Tracking every piece to the gram does not need any special hardware. It works just as well with plain entry and barcode tags. RFID only makes counting faster.</p>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="small-differences-add-up">Small differences add up</h2>
+          <p>Imagine every tag in your shop is off by just 0.05 grams: a rounding here, a misread digit there. Across 1,000 pieces, that is 50 grams of gold that nobody can account for. At today’s gold rates, that is several lakh rupees, lost quietly.</p>
 
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
+          <h2 id="gross-weight-net-weight-and-purity-simply">Gross weight, net weight and purity, simply</h2>
           <ul>
-            <li>Small weight errors add up to large losses.</li>
-            <li>Record gross weight, net weight, purity and stones once, when the piece enters stock.</li>
-            <li>Let the tag and the bill use that record, so nothing is copied by hand.</li>
+            <li><strong>Gross weight</strong> is the whole piece on the scale, including stones, beads or anything else attached.</li>
+            <li><strong>Net weight</strong> is the metal alone. This is the weight the gold rate is charged on.</li>
+            <li><strong>Purity</strong> tells you how much of the metal is pure gold, written as karat and fineness, such as 22KT (916) or 18KT (750).</li>
+            <li><strong>Stones</strong> are recorded separately, by weight in carats.</li>
           </ul>
+          <p>If any one of these is wrong, the bill is wrong.</p>
+
+          <h2 id="where-weight-goes-wrong">Where weight goes wrong</h2>
+          <ul>
+            <li>A handwritten tag is copied wrongly into the register.</li>
+            <li>Gross weight is entered where net weight should be.</li>
+            <li>A piece is repaired or resized, but its record is never updated.</li>
+            <li>The bill is worked out on a calculator with a rounded figure.</li>
+          </ul>
+
+          <h2 id="how-clero-keeps-the-numbers-right">How Clero keeps the numbers right</h2>
+          <ol>
+            <li><strong>Entered once, at stock entry.</strong> When a piece is added, its gross weight, net weight, purity, stones and making charges are saved against its own item code.</li>
+            <li><strong>Carried by the tag.</strong> The piece’s tag points to that record, so nobody copies weights by hand again.</li>
+            <li><strong>Used on the bill.</strong> At billing, Clero takes the weight and purity from the record and applies today’s rate per gram from your Mastersheet.</li>
+            <li><strong>Followed until it is sold.</strong> Every piece shows whether it is available, on hold or sold, so your stock report always gives the true picture.</li>
+          </ol>
+          <figure class="art-fig">
+            <img src="../assets/img/screen-inventory.png" width="2246" height="1300" loading="lazy" alt="Clero inventory list showing each piece’s item code, stones, metal, purity, net weight and status">
+            <figcaption>Clero’s inventory: every piece with its item code, stones, metal, purity and net weight, and whether it is available, on hold or sold.</figcaption>
+          </figure>
+
+          <h2 id="no-rfid-needed">No RFID needed</h2>
+          <p>Tracking every piece to the gram does not need any special hardware. It works just as well with plain entry and barcode tags. RFID only makes counting faster.</p>
+
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>Small weight errors add up to large losses.</li>
+              <li>Record gross weight, net weight, purity and stones once, when the piece enters stock.</li>
+              <li>Let the tag and the bill use that record, so nothing is copied by hand.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#small-differences-add-up">Small differences add up</a></li>
+              <li><a href="#gross-weight-net-weight-and-purity-simply">Gross weight, net weight and purity, simply</a></li>
+              <li><a href="#where-weight-goes-wrong">Where weight goes wrong</a></li>
+              <li><a href="#how-clero-keeps-the-numbers-right">How Clero keeps the numbers right</a></li>
+              <li><a href="#no-rfid-needed">No RFID needed</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 

@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,58 +46,80 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">Guides · 3 min read</p>
-        <h1 class="art-title">From paper registers to Clero: switching in days, not months</h1>
-        <p class="art-lead">Many jewellers still run their shop on registers, bill books and Excel sheets. They work, but they are slow, and moving to software can feel like a big, risky job. It does not have to be. Here is what the switch to Clero actually involves.</p>
-      </header>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">Guides · 3 min read</p>
+          <h1 class="art-title">From paper registers to Clero: switching in days, not months</h1>
+          <p class="art-lead">Many jewellers still run their shop on registers, bill books and Excel sheets. They work, but they are slow, and moving to software can feel like a big, risky job. It does not have to be. Here is what the switch to Clero actually involves.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-paper-register.jpg" width="1622" height="1120" fetchpriority="high"
+               alt="Hand writing figures in a register while the other hand works a calculator">
+        </figure>
+      </div>
 
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-paper-register.jpg" width="1622" height="1120" fetchpriority="high"
-             alt="Hand writing figures in a register while the other hand works a calculator">
-      </figure>
-
-      <div class="art-body">
-        <h2>Why shops put off the switch</h2>
-        <p>We hear the same four worries again and again:</p>
-        <ul>
-          <li>“We have years of data. Who will type it all again?”</li>
-          <li>“We will have to buy new computers and machines.”</li>
-          <li>“My staff are not used to software.”</li>
-          <li>“What if billing stops while we change over?”</li>
-        </ul>
-        <p>All four are fair. Here is how each one is handled.</p>
-
-        <h2>What you need</h2>
-        <p>Very little. Clero runs on the computer and phone you already have, and it works with your existing RFID machine if you use one. There are no new machines to buy.</p>
-
-        <h2>Moving your old data</h2>
-        <p>You do not retype anything. The Clero team moves your existing records across for you, including your stock, with weights, purity and stones, and your customer list. You check that everything has come across correctly before you start billing.</p>
-
-        <h2>Training your staff</h2>
-        <p>The Clero team sets the system up with you and trains your staff for up to a week. The screens follow the same steps your counter already uses: add stock, manage it, make a bill and check reports.</p>
-
-        <h2>What your first week can look like</h2>
-        <ol>
-          <li><strong>Day 1: set up your shop.</strong> Add your logo, address and GSTIN in Business Settings, enter today’s metal rates in the Mastersheet, and create logins for your staff.</li>
-          <li><strong>Days 2–3: bring your stock across.</strong> Your old data is moved in and checked, and pieces get their barcode or RFID tags.</li>
-          <li><strong>Days 4–5: start billing.</strong> Make real bills from Clero, then print them or send them on WhatsApp.</li>
-          <li><strong>End of the week: open your first reports.</strong> Look at the stock, sales and GST reports, and compare them with your register one last time.</li>
-        </ol>
-        <p>Every shop is different, so your week may run a little shorter or longer. The point is that it takes days, not months.</p>
-
-        <h2>Keep the register for a few days, if you like</h2>
-        <p>Some owners keep writing the register alongside Clero for the first few days, just for comfort. Once the numbers match, the register can retire.</p>
-
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="why-shops-put-off-the-switch">Why shops put off the switch</h2>
+          <p>We hear the same four worries again and again:</p>
           <ul>
-            <li>No new machines: Clero runs on your current computer and phone.</li>
-            <li>No retyping: your stock and customers are moved across for you.</li>
-            <li>Staff are trained for up to a week, and billing can start within days.</li>
+            <li>“We have years of data. Who will type it all again?”</li>
+            <li>“We will have to buy new computers and machines.”</li>
+            <li>“My staff are not used to software.”</li>
+            <li>“What if billing stops while we change over?”</li>
           </ul>
+          <p>All four are fair. Here is how each one is handled.</p>
+
+          <h2 id="what-you-need">What you need</h2>
+          <p>Very little. Clero runs on the computer and phone you already have, and it works with your existing RFID machine if you use one. There are no new machines to buy.</p>
+
+          <h2 id="moving-your-old-data">Moving your old data</h2>
+          <p>You do not retype anything. The Clero team moves your existing records across for you, including your stock, with weights, purity and stones, and your customer list. You check that everything has come across correctly before you start billing.</p>
+
+          <h2 id="training-your-staff">Training your staff</h2>
+          <p>The Clero team sets the system up with you and trains your staff for up to a week. The screens follow the same steps your counter already uses: add stock, manage it, make a bill and check reports.</p>
+
+          <h2 id="what-your-first-week-can-look-like">What your first week can look like</h2>
+          <ol>
+            <li><strong>Day 1: set up your shop.</strong> Add your logo, address and GSTIN in Business Settings, enter today’s metal rates in the Mastersheet, and create logins for your staff.</li>
+            <li><strong>Days 2–3: bring your stock across.</strong> Your old data is moved in and checked, and pieces get their barcode or RFID tags.</li>
+            <li><strong>Days 4–5: start billing.</strong> Make real bills from Clero, then print them or send them on WhatsApp.</li>
+            <li><strong>End of the week: open your first reports.</strong> Look at the stock, sales and GST reports, and compare them with your register one last time.</li>
+          </ol>
+          <p>Every shop is different, so your week may run a little shorter or longer. The point is that it takes days, not months.</p>
+
+          <h2 id="keep-the-register-for-a-few-days-if-you-like">Keep the register for a few days, if you like</h2>
+          <p>Some owners keep writing the register alongside Clero for the first few days, just for comfort. Once the numbers match, the register can retire.</p>
+
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>No new machines: Clero runs on your current computer and phone.</li>
+              <li>No retyping: your stock and customers are moved across for you.</li>
+              <li>Staff are trained for up to a week, and billing can start within days.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#why-shops-put-off-the-switch">Why shops put off the switch</a></li>
+              <li><a href="#what-you-need">What you need</a></li>
+              <li><a href="#moving-your-old-data">Moving your old data</a></li>
+              <li><a href="#training-your-staff">Training your staff</a></li>
+              <li><a href="#what-your-first-week-can-look-like">What your first week can look like</a></li>
+              <li><a href="#keep-the-register-for-a-few-days-if-you-like">Keep the register for a few days, if you like</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 

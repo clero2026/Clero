@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../base.css">
-  <link rel="stylesheet" href="../blogs.css">
-  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="../blogs.css?v=20261222">
+  <link rel="stylesheet" href="../article.css?v=20261222">
   <link rel="icon" href="../assets/img/clero-icon.png">
 </head>
 <body>
@@ -46,64 +46,85 @@
 
   <main>
     <article class="art">
-      <header class="art-head">
-        <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
-        <p class="eyebrow eyebrow--soft">Guides · 3 min read</p>
-        <h1 class="art-title">4 reports every jeweller should check every week</h1>
-        <p class="art-lead">Your shop produces numbers every day, but they only help if someone looks at them. Set aside 15 minutes once a week and check these four reports in Clero. Together they tell you what you have, what you sold, what GST you owe and who still owes you.</p>
-      </header>
-
-      <figure class="art-cover">
-        <img src="../assets/blogs/blog-weekly-reports.jpg" width="1622" height="1120" fetchpriority="high"
-             alt="Tablet showing a bar chart of monthly figures next to a notepad">
-      </figure>
-
-      <div class="art-body">
-        <h2>1. Stock report: what is in the shop</h2>
-        <p>The Stock Report shows your current stock in one view: total pieces, total weight and stock value. Below that, it breaks your stock down by metal and purity, with gross weight, net weight, cost value and selling value.</p>
-        <figure class="art-fig">
-          <img src="../assets/img/screen-reports.png" width="2247" height="1300" loading="lazy" alt="Clero Stock Report with total pieces, total weight, stock value and a summary by metal and purity">
-          <figcaption>Clero’s Stock Report: total pieces, total weight and stock value, then a summary by metal and purity.</figcaption>
+      <!-- 1440px layout: head beside the cover, then the text beside a panel of section links (article.css) -->
+      <div class="art-top">
+        <header class="art-head">
+          <a class="art-back" href="../blogs.html"><span class="arr" aria-hidden="true">←</span>&nbsp; All articles</a>
+          <p class="eyebrow eyebrow--soft">Guides · 3 min read</p>
+          <h1 class="art-title">4 reports every jeweller should check every week</h1>
+          <p class="art-lead">Your shop produces numbers every day, but they only help if someone looks at them. Set aside 15 minutes once a week and check these four reports in Clero. Together they tell you what you have, what you sold, what GST you owe and who still owes you.</p>
+        </header>
+        <figure class="art-cover">
+          <img src="../assets/blogs/blog-weekly-reports.jpg" width="1622" height="1120" fetchpriority="high"
+               alt="Tablet showing a bar chart of monthly figures next to a notepad">
         </figure>
-        <p>What to look for:</p>
-        <ul>
-          <li>Does the total weight match what you expect after this week’s purchases and sales?</li>
-          <li>Is a lot of value sitting in one category that is not moving?</li>
-          <li>On your phone, the ageing view flags pieces that have not sold in 60 days or more, so you can display them better.</li>
-        </ul>
-        <p>Need the numbers in Excel? The Stock Report can be exported as a CSV file.</p>
+      </div>
 
-        <h2>2. Sales report: what sold, and where</h2>
-        <p>The Sales Report shows what you sold over the week. If you run more than one shop, compare the shops side by side.</p>
-        <p>What to look for:</p>
-        <ul>
-          <li>Which items sell fastest, so you can restock them before the season.</li>
-          <li>Which shop or category slowed down compared with last week.</li>
-        </ul>
-
-        <h2>3. GST report: ready for your CA</h2>
-        <p>Every Clero bill records its GST, and the GST Report adds it all up for you. Check it weekly instead of at month end, and share it with your CA without going through bill books.</p>
-        <p>What to look for: anything that looks unusual, such as a business customer’s bill without their GSTIN.</p>
-
-        <h2>4. Pending payments: who still owes you</h2>
-        <p>Jewellery is often paid for in parts. Each Clero bill records what was paid and what balance is still due, and you can see pending payments for all your shops together.</p>
-        <p>What to look for:</p>
-        <ul>
-          <li>Balances that have been open for more than a few weeks.</li>
-          <li>Large balances that deserve a polite call this week.</li>
-        </ul>
-
-        <h2>Make it a habit</h2>
-        <p>Pick one fixed time, for example Monday morning before the shop opens, and open the four reports in the same order every week. Within a month, you will spot changes long before they turn into problems.</p>
-
-        <div class="art-note">
-          <p class="art-note__title">In short</p>
+      <div class="art-main">
+        <div class="art-body">
+          <h2 id="stock-report-what-is-in-the-shop">1. Stock report: what is in the shop</h2>
+          <p>The Stock Report shows your current stock in one view: total pieces, total weight and stock value. Below that, it breaks your stock down by metal and purity, with gross weight, net weight, cost value and selling value.</p>
+          <figure class="art-fig">
+            <img src="../assets/img/screen-reports.png" width="2247" height="1300" loading="lazy" alt="Clero Stock Report with total pieces, total weight, stock value and a summary by metal and purity">
+            <figcaption>Clero’s Stock Report: total pieces, total weight and stock value, then a summary by metal and purity.</figcaption>
+          </figure>
+          <p>What to look for:</p>
           <ul>
-            <li>Stock report: what you have, by weight, purity and value.</li>
-            <li>Sales report and GST report: what you sold and the tax on it.</li>
-            <li>Pending payments: who still owes you, and how much.</li>
+            <li>Does the total weight match what you expect after this week’s purchases and sales?</li>
+            <li>Is a lot of value sitting in one category that is not moving?</li>
+            <li>On your phone, the ageing view flags pieces that have not sold in 60 days or more, so you can display them better.</li>
           </ul>
+          <p>Need the numbers in Excel? The Stock Report can be exported as a CSV file.</p>
+
+          <h2 id="sales-report-what-sold-and-where">2. Sales report: what sold, and where</h2>
+          <p>The Sales Report shows what you sold over the week. If you run more than one shop, compare the shops side by side.</p>
+          <p>What to look for:</p>
+          <ul>
+            <li>Which items sell fastest, so you can restock them before the season.</li>
+            <li>Which shop or category slowed down compared with last week.</li>
+          </ul>
+
+          <h2 id="gst-report-ready-for-your-ca">3. GST report: ready for your CA</h2>
+          <p>Every Clero bill records its GST, and the GST Report adds it all up for you. Check it weekly instead of at month end, and share it with your CA without going through bill books.</p>
+          <p>What to look for: anything that looks unusual, such as a business customer’s bill without their GSTIN.</p>
+
+          <h2 id="pending-payments-who-still-owes-you">4. Pending payments: who still owes you</h2>
+          <p>Jewellery is often paid for in parts. Each Clero bill records what was paid and what balance is still due, and you can see pending payments for all your shops together.</p>
+          <p>What to look for:</p>
+          <ul>
+            <li>Balances that have been open for more than a few weeks.</li>
+            <li>Large balances that deserve a polite call this week.</li>
+          </ul>
+
+          <h2 id="make-it-a-habit">Make it a habit</h2>
+          <p>Pick one fixed time, for example Monday morning before the shop opens, and open the four reports in the same order every week. Within a month, you will spot changes long before they turn into problems.</p>
+
+          <div class="art-note">
+            <p class="art-note__title">In short</p>
+            <ul>
+              <li>Stock report: what you have, by weight, purity and value.</li>
+              <li>Sales report and GST report: what you sold and the tax on it.</li>
+              <li>Pending payments: who still owes you, and how much.</li>
+            </ul>
+          </div>
         </div>
+        <aside class="art-aside">
+          <nav class="art-toc" aria-labelledby="toc-title">
+            <p class="art-toc__title" id="toc-title">In this article</p>
+            <ul>
+              <li><a href="#stock-report-what-is-in-the-shop">1. Stock report: what is in the shop</a></li>
+              <li><a href="#sales-report-what-sold-and-where">2. Sales report: what sold, and where</a></li>
+              <li><a href="#gst-report-ready-for-your-ca">3. GST report: ready for your CA</a></li>
+              <li><a href="#pending-payments-who-still-owes-you">4. Pending payments: who still owes you</a></li>
+              <li><a href="#make-it-a-habit">Make it a habit</a></li>
+            </ul>
+          </nav>
+          <div class="art-demo">
+            <p class="art-demo__title">See Clero on your own stock</p>
+            <p>We will get back to you within 24 hours.</p>
+            <a class="btn btn--primary btn--sm" href="../contact.html#book-demo">Book a free demo</a>
+          </div>
+        </aside>
       </div>
     </article>
 
