@@ -12,7 +12,14 @@ const types = {
 
 http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
-  const file = path.normalize(path.join(root, urlPath === '/' ? 'index.html' : urlPath));
+  // Same addresses as the live site: /about opens about.html, and /about.html moves to /about
+  if (urlPath.endsWith('.html')) {
+    const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.writeHead(308, { Location: encodeURI(urlPath.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')).replace(/^\/{2,}/, '/') + query });
+    return res.end();
+  }
+  const page = urlPath === '/' ? 'index.html' : path.extname(urlPath) ? urlPath : urlPath + '.html';
+  const file = path.normalize(path.join(root, page));
   if (!file.startsWith(root)) { res.writeHead(403); return res.end('Forbidden'); }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end('Not found'); }
