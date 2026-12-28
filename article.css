@@ -129,6 +129,12 @@
 }
 .art-table tbody th { width: 28%; font-weight: 600; color: var(--ink); }
 .art-table tr:last-child > * { border-bottom: 0; }
+/* Worked bill: two columns, amounts lined up on the right, totals in bold; narrow enough for phones */
+.art-table--bill { min-width: 0; }
+.art-table--bill tbody th { width: auto; font-weight: 400; color: inherit; }
+.art-table--bill th:last-child,
+.art-table--bill td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.art-table--bill .is-total > * { font-weight: 600; color: var(--ink); background: var(--bg-cool); }
 
 /* "In short" summary at the end of each article */
 .art-body > .art-note { margin-top: 56px; }
@@ -209,8 +215,8 @@
     top: 112px;
   }
 }
-/* a short window can't hold the whole panel (up to ~750px with nine section links), so it scrolls with the page there */
-@media (min-width: 1101px) and (max-height: 880px) {
+/* a short window can't hold the whole panel (up to ~785px with ten section links), so it scrolls with the page there */
+@media (min-width: 1101px) and (max-height: 899px) {
   .art-aside { position: static; }
 }
 
