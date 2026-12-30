@@ -129,6 +129,12 @@
 }
 .art-table tbody th { width: 28%; font-weight: 600; color: var(--ink); }
 .art-table tr:last-child > * { border-bottom: 0; }
+/* Four columns: on narrow screens it scrolls sideways inside its frame */
+.art-table--wide { min-width: 660px; }
+.art-table--wide tbody th { width: 20%; }
+/* Two equal columns, before and after; fits phones without scrolling */
+.art-table--pair { min-width: 0; table-layout: fixed; }
+.art-table--pair td:last-child { font-weight: 600; color: var(--ink); }
 /* Worked bill: two columns, amounts lined up on the right, totals in bold; narrow enough for phones */
 .art-table--bill { min-width: 0; }
 .art-table--bill tbody th { width: auto; font-weight: 400; color: inherit; }
